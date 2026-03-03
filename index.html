@@ -1,0 +1,3825 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Touring Kota Bontang — Rafly Adhitya</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rust:      #C94B2A;
+    --amber:     #E8A023;
+    --cream:     #F5EDD8;
+    --ink:       #1A1208;
+    --warm-gray: #7A6F5E;
+    --sand:      #D9C9A8;
+    --paper:     #FBF6EC;
+    --blue:      #1B4F72;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 999; opacity: 0.6;
+  }
+
+  /* ══════════════════════════════════════
+     🌅 GRADIENT SHIFTING — Navbar bottom line
+  ══════════════════════════════════════ */
+  .navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    background: rgba(26,18,8,0.93);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(232,160,35,0.2);
+    height: 62px;
+    display: flex; align-items: center;
+    padding: 0 24px 0 40px;
+    justify-content: space-between;
+    overflow: hidden;
+    transition: all 0.4s ease;
+  }
+
+  .navbar::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--rust), var(--amber), #e85c23, var(--amber), var(--rust));
+    background-size: 300% 100%;
+    animation: gradientShift 6s ease infinite;
+    opacity: 0.85;
+  }
+
+  @keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none; cursor: pointer; position: relative; z-index: 1;
+    flex-shrink: 0;
+  }
+
+  .nav-logo img {
+    height: 38px; width: auto;
+    filter: drop-shadow(0 0 6px rgba(232,160,35,0.4));
+  }
+
+  .nav-logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px; letter-spacing: 3px; color: var(--cream); line-height: 1;
+  }
+
+  .nav-logo-sub { font-size: 9px; letter-spacing: 2px; color: var(--amber); display: block; }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 2px;
+    position: relative; z-index: 1; flex-wrap: nowrap;
+  }
+
+  .nav-btn {
+    font-family: 'Bebas Neue', sans-serif; font-size: 11px; letter-spacing: 2px;
+    color: var(--sand); background: none; border: none; padding: 8px 10px;
+    cursor: pointer; text-decoration: none; transition: color 0.25s, background 0.25s;
+    border-radius: 2px; white-space: nowrap;
+  }
+
+  .nav-btn:hover { color: var(--amber); background: rgba(232,160,35,0.08); }
+
+  .nav-sep { color: rgba(255,255,255,0.15); font-size: 12px; margin: 0 1px; }
+
+  /* ══════════════════════════════════════
+     🤖 RAXZIE AI — Navbar Button
+  ══════════════════════════════════════ */
+  .nav-raxzie-btn {
+    display: flex; align-items: center; gap: 7px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border: 1px solid rgba(232,160,35,0.5);
+    color: var(--amber);
+    border-radius: 3px; padding: 7px 14px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 11px; letter-spacing: 2.5px;
+    cursor: pointer; transition: all 0.3s; margin-left: 6px;
+    position: relative; overflow: hidden; flex-shrink: 0;
+  }
+
+  .nav-raxzie-btn::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(232,160,35,0.15), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+
+  .nav-raxzie-btn:hover { border-color: var(--amber); transform: scale(1.04); }
+  .nav-raxzie-btn:hover::before { opacity: 1; }
+
+  .nav-raxzie-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--amber);
+    animation: raxziePulse 2s ease-in-out infinite;
+  }
+
+  @keyframes raxziePulse {
+    0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(232,160,35,0.5); }
+    50%       { opacity: 0.7; transform: scale(1.3); box-shadow: 0 0 0 4px rgba(232,160,35,0); }
+  }
+
+  /* ══════════════════════════════════════
+     🎯 MODE FOKUS — Navbar Button
+  ══════════════════════════════════════ */
+  .nav-focus-btn {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    color: var(--sand); border-radius: 3px; padding: 7px 12px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 10px; letter-spacing: 2px;
+    cursor: pointer; transition: all 0.3s; margin-left: 4px; flex-shrink: 0;
+  }
+
+  .nav-focus-btn:hover { border-color: rgba(232,160,35,0.4); color: var(--amber); }
+  body.focus-mode .nav-focus-btn { background: rgba(232,160,35,0.15); border-color: var(--amber); color: var(--amber); }
+
+  .nav-yt {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--rust); color: white;
+    border-radius: 2px; padding: 8px 14px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 11px; letter-spacing: 2px;
+    text-decoration: none; transition: background 0.25s, transform 0.2s;
+    margin-left: 6px; flex-shrink: 0;
+  }
+
+  .nav-yt:hover { background: #a83520; transform: scale(1.03); }
+  .nav-yt svg { width: 14px; height: 14px; fill: white; }
+
+  /* ══════════════════════════════════════
+     🤖 RAXZIE AI — Modal Panel
+  ══════════════════════════════════════ */
+  .raxzie-overlay {
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(26,18,8,0.7);
+    backdrop-filter: blur(6px);
+    display: none; align-items: flex-end; justify-content: flex-end;
+    padding: 80px 32px 32px;
+  }
+
+  .raxzie-overlay.open { display: flex; animation: raxzieOverlayIn 0.3s ease both; }
+
+  @keyframes raxzieOverlayIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .raxzie-panel {
+    width: 400px; height: 560px;
+    background: #0d0d1a;
+    border: 1px solid rgba(232,160,35,0.3);
+    border-radius: 6px;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.6), 0 0 0 1px rgba(232,160,35,0.1);
+    animation: raxziePanelIn 0.35s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+
+  @keyframes raxziePanelIn {
+    from { opacity: 0; transform: translateY(32px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Header */
+  .raxzie-header {
+    background: linear-gradient(135deg, #1a1a2e, #0f3460);
+    padding: 16px 20px;
+    display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid rgba(232,160,35,0.2);
+    flex-shrink: 0;
+  }
+
+  .raxzie-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--amber), var(--rust));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+    box-shadow: 0 0 12px rgba(232,160,35,0.4);
+  }
+
+  .raxzie-header-text { flex: 1; }
+  .raxzie-name { font-family: 'Bebas Neue', sans-serif; font-size: 15px; letter-spacing: 3px; color: var(--amber); line-height: 1; }
+  .raxzie-tagline { font-size: 10px; color: rgba(245,237,216,0.5); letter-spacing: 1px; margin-top: 2px; }
+
+  .raxzie-status {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 9px; color: rgba(245,237,216,0.5); letter-spacing: 1px;
+  }
+
+  .raxzie-status-dot {
+    width: 5px; height: 5px; border-radius: 50%; background: #4ade80;
+    animation: raxziePulse 2s infinite;
+  }
+
+  .raxzie-close {
+    background: none; border: none; cursor: pointer;
+    color: rgba(245,237,216,0.4); font-size: 18px; padding: 4px;
+    transition: color 0.2s;
+  }
+
+  .raxzie-close:hover { color: var(--cream); }
+
+  /* Messages area */
+  .raxzie-messages {
+    flex: 1; overflow-y: auto; padding: 16px;
+    display: flex; flex-direction: column; gap: 12px;
+    scrollbar-width: thin; scrollbar-color: rgba(232,160,35,0.3) transparent;
+  }
+
+  .raxzie-messages::-webkit-scrollbar { width: 4px; }
+  .raxzie-messages::-webkit-scrollbar-thumb { background: rgba(232,160,35,0.3); border-radius: 2px; }
+
+  .raxzie-msg {
+    display: flex; gap: 8px; align-items: flex-start;
+    animation: raxzieMsgIn 0.3s ease both;
+  }
+
+  @keyframes raxzieMsgIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .raxzie-msg.user { flex-direction: row-reverse; }
+
+  .raxzie-msg-avatar {
+    width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 12px;
+  }
+
+  .raxzie-msg.ai .raxzie-msg-avatar { background: linear-gradient(135deg, var(--amber), var(--rust)); }
+  .raxzie-msg.user .raxzie-msg-avatar { background: rgba(255,255,255,0.1); }
+
+  .raxzie-msg-bubble {
+    max-width: 280px; padding: 10px 14px; border-radius: 4px;
+    font-size: 13px; line-height: 1.65;
+  }
+
+  .raxzie-msg.ai .raxzie-msg-bubble {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(232,160,35,0.15);
+    color: rgba(245,237,216,0.9);
+    border-top-left-radius: 2px;
+  }
+
+  .raxzie-msg.user .raxzie-msg-bubble {
+    background: linear-gradient(135deg, rgba(201,75,42,0.3), rgba(232,160,35,0.2));
+    border: 1px solid rgba(201,75,42,0.3);
+    color: var(--cream);
+    border-top-right-radius: 2px;
+  }
+
+  /* Typing indicator */
+  .raxzie-typing {
+    display: none; align-items: center; gap: 8px;
+    padding: 8px 16px;
+  }
+
+  .raxzie-typing.visible { display: flex; }
+
+  .raxzie-typing-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(232,160,35,0.6);
+    animation: typingBounce 1.2s ease-in-out infinite;
+  }
+
+  .raxzie-typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .raxzie-typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30%           { transform: translateY(-6px); opacity: 1; }
+  }
+
+  /* Quick prompts */
+  .raxzie-quick {
+    padding: 10px 16px; display: flex; gap: 6px; flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,0.05); flex-shrink: 0;
+  }
+
+  .raxzie-quick-btn {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(232,160,35,0.2);
+    color: rgba(245,237,216,0.65); border-radius: 20px;
+    font-size: 10px; padding: 5px 10px; cursor: pointer;
+    transition: all 0.2s; white-space: nowrap; font-family: 'DM Sans', sans-serif;
+  }
+
+  .raxzie-quick-btn:hover { background: rgba(232,160,35,0.12); color: var(--amber); border-color: var(--amber); }
+
+  /* Input area */
+  .raxzie-input-area {
+    padding: 12px 16px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    display: flex; gap: 8px; align-items: flex-end; flex-shrink: 0;
+  }
+
+  .raxzie-input {
+    flex: 1; background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(232,160,35,0.2); border-radius: 4px;
+    padding: 10px 14px; color: var(--cream);
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    resize: none; outline: none;
+    transition: border-color 0.2s; min-height: 42px; max-height: 90px;
+  }
+
+  .raxzie-input::placeholder { color: rgba(245,237,216,0.3); }
+  .raxzie-input:focus { border-color: rgba(232,160,35,0.5); }
+
+  .raxzie-send {
+    width: 42px; height: 42px; border-radius: 4px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--rust), var(--amber));
+    border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .raxzie-send:hover { transform: scale(1.08); box-shadow: 0 4px 16px rgba(232,160,35,0.4); }
+  .raxzie-send svg { width: 16px; height: 16px; fill: white; }
+
+  /* Error banner inside panel */
+  .raxzie-error {
+    display: none; margin: 8px 16px; padding: 10px 14px;
+    background: rgba(201,75,42,0.15); border: 1px solid rgba(201,75,42,0.4);
+    border-radius: 4px; font-size: 11px; color: #f87171; line-height: 1.6;
+  }
+
+  .raxzie-error.visible { display: block; }
+
+  /* ══════════════════════════════════════
+     ✨ QUOTE GENERATOR — Inspirasi Hari Ini
+  ══════════════════════════════════════ */
+  .quote-section {
+    padding: 0 80px 32px;
+    display: flex; flex-direction: column; align-items: center; gap: 20px;
+  }
+
+  /* Tombol trigger quote */
+  .quote-trigger-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: none;
+    border: 1.5px solid var(--amber);
+    color: var(--amber);
+    font-family: 'Bebas Neue', sans-serif; letter-spacing: 3px; font-size: 12px;
+    padding: 11px 28px; cursor: pointer;
+    transition: all 0.3s; position: relative; overflow: hidden;
+    border-radius: 2px;
+  }
+
+  .quote-trigger-btn::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--amber); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s ease; z-index: 0;
+  }
+
+  .quote-trigger-btn:hover::before { transform: scaleX(1); }
+  .quote-trigger-btn:hover { color: var(--ink); }
+  .quote-trigger-btn span { position: relative; z-index: 1; }
+
+  /* Kotak quote */
+  .quote-box {
+    width: 100%; max-width: 640px;
+    background: var(--paper);
+    border-left: 4px solid var(--amber);
+    padding: 28px 32px;
+    box-shadow: 0 4px 24px rgba(26,18,8,0.08);
+    display: none; /* hidden by default */
+    position: relative;
+  }
+
+  /* Animasi saat quote muncul */
+  .quote-box.show {
+    display: block;
+    animation: quoteIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes quoteIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .quote-mark {
+    font-family: 'Playfair Display', serif; font-size: 64px;
+    color: var(--amber); opacity: 0.25; line-height: 0.5;
+    position: absolute; top: 20px; left: 24px; pointer-events: none;
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 20px; line-height: 1.65; color: var(--ink);
+    padding-left: 8px;
+  }
+
+  .quote-source {
+    margin-top: 14px; padding-left: 8px;
+    font-family: 'Bebas Neue', sans-serif; letter-spacing: 3px; font-size: 10px;
+    color: var(--warm-gray); display: flex; align-items: center; gap: 8px;
+  }
+
+  .quote-source::before { content: ''; width: 20px; height: 1px; background: var(--sand); }
+
+  /* ══════════════════════════════════════
+     🎯 MODE FOKUS — body class + styles
+  ══════════════════════════════════════ */
+
+  /* Overlay gelap tipis saat focus mode aktif */
+  body.focus-mode::after {
+    content: '';
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(10,6,2,0.45);
+    pointer-events: none;
+    animation: focusIn 0.5s ease both;
+  }
+
+  @keyframes focusIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* Konten utama tetap terang saat focus mode */
+  body.focus-mode .info-prose,
+  body.focus-mode .main,
+  body.focus-mode .badak-layout .info-prose,
+  body.focus-mode .bb-intro .info-prose,
+  body.focus-mode .sequence-section,
+  body.focus-mode .peta-section {
+    position: relative; z-index: 101;
+    transition: all 0.4s ease;
+  }
+
+  /* Elemen yang diredupkan */
+  body.focus-mode .photo-hero,
+  body.focus-mode .quick-nav,
+  body.focus-mode .hero-right,
+  body.focus-mode .sec-banner,
+  body.focus-mode .footer-strip,
+  body.focus-mode .wave-divider,
+  body.focus-mode .ripple-banner,
+  body.focus-mode .bb-attractions,
+  body.focus-mode .env-note,
+  body.focus-mode .connecting-dots-wrap,
+  body.focus-mode .kec-pills,
+  body.focus-mode .peta-img-wrap {
+    opacity: 0.25;
+    transition: opacity 0.5s ease;
+  }
+
+  /* Semua elemen transisi halus saat keluar focus mode */
+  .photo-hero, .quick-nav, .hero-right, .sec-banner,
+  .footer-strip, .wave-divider, .ripple-banner,
+  .bb-attractions, .env-note, .connecting-dots-wrap,
+  .kec-pills, .peta-img-wrap {
+    transition: opacity 0.5s ease;
+  }
+
+  /* Badge "FOKUS AKTIF" kecil di pojok */
+  .focus-badge {
+    position: fixed; bottom: 24px; left: 24px; z-index: 102;
+    background: rgba(232,160,35,0.9); color: var(--ink);
+    font-family: 'Bebas Neue', sans-serif; letter-spacing: 3px; font-size: 10px;
+    padding: 6px 14px; border-radius: 2px;
+    display: none; align-items: center; gap: 6px;
+    box-shadow: 0 4px 16px rgba(232,160,35,0.3);
+    animation: focusBadgeIn 0.4s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  body.focus-mode .focus-badge { display: flex; }
+
+  @keyframes focusBadgeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ══════════════════════════════════════
+     SECTION PAGES
+  ══════════════════════════════════════ */
+  .section-page { display: none; }
+  .section-page.active { display: block; }
+
+  /* ═══ PHOTO HERO ═══ */
+  .photo-hero {
+    position: relative; height: 520px;
+    margin-top: 62px; overflow: hidden;
+  }
+
+  .photo-hero img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center 40%;
+    display: block; filter: brightness(0.78) saturate(1.1);
+  }
+
+  .photo-hero::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(26,18,8,0) 0%, rgba(26,18,8,0) 30%, rgba(26,18,8,0.5) 65%, rgba(26,18,8,0.92) 100%);
+  }
+
+  .photo-hero-overlay {
+    position: absolute; bottom: 48px; left: 72px; right: 72px;
+    z-index: 10; display: flex; align-items: flex-end; justify-content: space-between;
+  }
+
+  .photo-hero-title {
+    font-family: 'Playfair Display', serif; font-weight: 900;
+    font-size: clamp(42px, 5vw, 72px); color: var(--cream); line-height: 1.05;
+    text-shadow: 0 4px 24px rgba(0,0,0,0.6); animation: fadeSlideUp 0.8s ease both;
+  }
+
+  .photo-hero-title em { font-style: italic; color: var(--amber); }
+
+  .photo-hero-badge {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+    animation: fadeSlideUp 1s 0.2s ease both;
+  }
+
+  .photo-hero-stamp {
+    border: 2px solid var(--rust); color: var(--rust);
+    font-family: 'Bebas Neue', sans-serif; letter-spacing: 4px; font-size: 10px;
+    padding: 4px 12px; background: rgba(26,18,8,0.6);
+  }
+
+  .photo-hero-name { font-size: 13px; color: var(--sand); letter-spacing: 1px; }
+
+  /* ═══ QUICK NAV ═══ */
+  .quick-nav {
+    background: var(--ink); padding: 0 72px;
+    display: flex; align-items: stretch;
+    border-bottom: 2px solid rgba(232,160,35,0.2);
+  }
+
+  .qnav-btn {
+    display: flex; align-items: center; gap: 10px;
+    padding: 20px 24px; border: none; background: none; cursor: pointer;
+    font-family: 'Bebas Neue', sans-serif; font-size: 12px; letter-spacing: 3px;
+    color: var(--sand); text-decoration: none;
+    border-bottom: 3px solid transparent; transition: all 0.25s; white-space: nowrap;
+  }
+
+  .qnav-btn:hover { color: var(--amber); border-bottom-color: var(--amber); background: rgba(232,160,35,0.05); }
+
+  .qnav-divider { width: 1px; background: rgba(255,255,255,0.07); margin: 14px 0; }
+
+  .qnav-yt {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--rust); color: white;
+    font-family: 'Bebas Neue', sans-serif; font-size: 12px; letter-spacing: 3px;
+    padding: 0 28px; border: none; cursor: pointer; text-decoration: none;
+    margin-left: auto; transition: background 0.25s;
+  }
+
+  .qnav-yt:hover { background: #a83520; }
+  .qnav-yt svg { width: 14px; height: 14px; fill: white; }
+
+  /* ═══ TWO PANEL HERO ═══ */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; position: relative; }
+
+  .hero-left {
+    background: var(--ink); display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 64px 56px; position: relative; overflow: hidden;
+  }
+
+  /* 🔵 PULSE/RIPPLE glow */
+  .hero-left::before {
+    content: ''; position: absolute; top: -80px; right: -80px;
+    width: 360px; height: 360px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,160,35,0.18) 0%, transparent 70%);
+    animation: pulseGlow 5s ease-in-out infinite;
+  }
+
+  .hero-left::after {
+    content: ''; position: absolute; top: -40px; right: -40px;
+    width: 200px; height: 200px; border-radius: 50%;
+    border: 1px solid rgba(232,160,35,0.15);
+    animation: rippleExpand 4s ease-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50%       { transform: scale(1.15); opacity: 0.9; }
+  }
+
+  @keyframes rippleExpand {
+    0%   { transform: scale(0.8); opacity: 0.6; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+
+  .stamp {
+    display: inline-block; border: 2.5px solid var(--rust); color: var(--rust);
+    font-family: 'Bebas Neue', sans-serif; letter-spacing: 4px; font-size: 11px;
+    padding: 5px 14px; margin-bottom: 32px; width: fit-content; position: relative;
+    animation: fadeSlideUp 0.8s ease both;
+  }
+
+  .stamp::before {
+    content: ''; position: absolute; inset: 3px;
+    border: 1px solid rgba(201,75,42,0.3); pointer-events: none;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif; font-weight: 900;
+    font-size: clamp(36px, 4vw, 64px); line-height: 1.0; color: var(--cream);
+    margin-bottom: 24px; animation: fadeSlideUp 0.9s 0.1s ease both;
+    position: relative; z-index: 1;
+  }
+
+  .hero-title em { font-style: italic; color: var(--amber); }
+
+  .hero-subtitle {
+    font-size: 15px; color: var(--warm-gray); line-height: 1.75; max-width: 340px;
+    animation: fadeSlideUp 1s 0.2s ease both; position: relative; z-index: 1;
+  }
+
+  .hero-meta {
+    margin-top: 40px; display: flex; gap: 32px; flex-wrap: wrap;
+    animation: fadeSlideUp 1s 0.3s ease both; position: relative; z-index: 1;
+  }
+
+  .meta-item { display: flex; flex-direction: column; gap: 4px; }
+  .meta-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--rust); font-weight: 500; }
+  .meta-value { font-size: 14px; color: var(--cream); font-weight: 400; }
+
+  .hero-right {
+    background: var(--cream); display: flex; align-items: center;
+    justify-content: center; padding: 64px 56px; position: relative;
+  }
+
+  .hero-right::before {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--rust), var(--amber), transparent);
+  }
+
+  .route-card { width: 100%; max-width: 420px; animation: fadeSlideUp 1s 0.4s ease both; }
+
+  .route-card-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: 13px; letter-spacing: 5px;
+    color: var(--warm-gray); margin-bottom: 32px;
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .route-card-title::after { content: ''; flex: 1; height: 1px; background: var(--sand); }
+
+  .route-list { display: flex; flex-direction: column; }
+
+  .route-item {
+    display: flex; align-items: center; gap: 20px;
+    padding: 16px 0; border-bottom: 1px solid var(--sand);
+    transition: all 0.3s; cursor: default;
+  }
+
+  .route-item:last-child { border-bottom: none; }
+  .route-item:hover .route-dot  { background: var(--rust); transform: scale(1.3); }
+  .route-item:hover .route-name { color: var(--rust); }
+
+  .route-num  { font-family: 'Bebas Neue', sans-serif; font-size: 13px; color: var(--sand); width: 22px; text-align: right; }
+  .route-dot  { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); flex-shrink: 0; transition: all 0.3s; }
+  .route-name { font-size: 16px; font-weight: 400; color: var(--ink); transition: color 0.3s; }
+
+  /* ═══ DIVIDER ═══ */
+  .section-divider {
+    display: flex; align-items: center; gap: 20px; padding: 0 80px; margin: 60px 0 0;
+  }
+
+  .section-divider span {
+    font-family: 'Bebas Neue', sans-serif; letter-spacing: 6px; font-size: 11px;
+    color: var(--warm-gray); white-space: nowrap;
+  }
+
+  .section-divider::before, .section-divider::after { content: ''; flex: 1; height: 1px; background: var(--sand); }
+
+  /* ═══ CARDS GRID ═══ */
+  .main { padding: 60px 80px 40px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
+
+  .content-card {
+    background: white; padding: 36px 32px; border-top: 3px solid transparent;
+    box-shadow: 0 2px 20px rgba(26,18,8,0.06); transition: all 0.35s;
+    position: relative; overflow: hidden; animation: fadeSlideUp 1s ease both;
+  }
+
+  .content-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px; background: var(--amber); transition: width 0.4s;
+  }
+
+  .content-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(26,18,8,0.12); border-top-color: var(--rust); }
+  .content-card:hover::after { width: 100%; }
+  .content-card.wide { grid-column: span 2; }
+  .content-card.accent { background: var(--ink); color: var(--cream); }
+  .content-card.accent .card-label { color: var(--amber); }
+  .content-card.accent .card-body  { color: rgba(245,237,216,0.75); }
+  .content-card.accent:hover { border-top-color: var(--amber); }
+
+  .card-label {
+    font-family: 'Bebas Neue', sans-serif; font-size: 11px; letter-spacing: 5px;
+    color: var(--rust); margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+  }
+
+  .card-label::before { content: ''; width: 18px; height: 1.5px; background: currentColor; }
+  .card-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; line-height: 1.3; margin-bottom: 14px; }
+  .card-body  { font-size: 14px; line-height: 1.85; color: var(--warm-gray); }
+
+  /* ═══ SEQUENCE ═══ */
+  .sequence-section { padding: 0 80px 0; }
+
+  .seq-header { display: flex; align-items: baseline; gap: 20px; margin-bottom: 40px; }
+  .seq-title  { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 36px; }
+  .seq-title em { font-style: italic; color: var(--rust); }
+
+  .seq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--sand); border: 2px solid var(--sand); }
+
+  .seq-item {
+    background: var(--paper); padding: 32px 28px;
+    transition: all 0.3s; display: flex; flex-direction: column; gap: 12px;
+  }
+
+  .seq-item:hover { background: var(--ink); }
+  .seq-item:hover .seq-num  { color: var(--amber); }
+  .seq-item:hover .seq-name { color: var(--cream); }
+  .seq-item:hover .seq-desc { color: rgba(245,237,216,0.6); }
+  .seq-item:hover .seq-icon { color: var(--amber); }
+
+  .seq-num  { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--sand); line-height: 1; transition: color 0.3s; }
+  .seq-icon { font-size: 20px; color: var(--rust); transition: color 0.3s; }
+  .seq-name { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; transition: color 0.3s; }
+  .seq-desc { font-size: 13px; line-height: 1.7; color: var(--warm-gray); transition: color 0.3s; }
+
+  /* 🌊 GELOMBANG LAUT */
+  .wave-divider { position: relative; width: 100%; overflow: hidden; line-height: 0; margin-top: 60px; }
+  .wave-divider svg { display: block; width: 100%; filter: drop-shadow(0 -4px 12px rgba(26,18,8,0.08)); }
+
+  .wave-footer-wrap { position: relative; background: var(--ink); }
+  .wave-footer-wave { position: absolute; top: -39px; left: 0; right: 0; line-height: 0; }
+  .wave-footer-wave svg { display: block; width: 100%; }
+
+  /* ═══ SECTION PHOTO BANNER ═══ */
+  .sec-banner { position: relative; height: 340px; overflow: hidden; margin-top: 62px; }
+
+  .sec-banner img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center;
+    filter: brightness(0.72) saturate(1.1); display: block;
+  }
+
+  .sec-banner::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(26,18,8,0) 0%, rgba(26,18,8,0) 35%, rgba(26,18,8,0.55) 70%, rgba(26,18,8,0.9) 100%);
+  }
+
+  .sec-banner-content {
+    position: absolute; bottom: 40px; left: 72px; right: 72px; z-index: 10;
+    display: flex; align-items: flex-end; justify-content: space-between;
+  }
+
+  .sec-banner-title {
+    font-family: 'Playfair Display', serif; font-weight: 900;
+    font-size: clamp(28px, 3.2vw, 50px); color: var(--cream); line-height: 1.1;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+  }
+
+  .sec-banner-title em { font-style: italic; color: var(--amber); }
+  .sec-banner-logo img { height: 52px; width: auto; filter: drop-shadow(0 0 8px rgba(232,160,35,0.5)); }
+
+  /* ═══ INFO LAYOUT ═══ */
+  .info-grid { padding: 64px 80px; display: grid; grid-template-columns: 3fr 2fr; gap: 56px; align-items: start; }
+
+  .info-prose .section-eyebrow {
+    font-family: 'Bebas Neue', sans-serif; letter-spacing: 5px; font-size: 11px;
+    color: var(--rust); margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+  }
+
+  .info-prose .section-eyebrow::before { content: ''; width: 24px; height: 1.5px; background: var(--rust); }
+
+  .info-prose h2 {
+    font-family: 'Playfair Display', serif; font-weight: 900;
+    font-size: clamp(24px, 2.5vw, 38px); line-height: 1.2; margin-bottom: 28px;
+  }
+
+  .info-prose h2 em { font-style: italic; color: var(--rust); }
+  .info-prose p { font-size: 15px; line-height: 1.9; color: var(--warm-gray); margin-bottom: 18px; }
+  .info-prose p:last-child { margin-bottom: 0; }
+  .info-prose strong { color: var(--ink); font-weight: 500; }
+
+  .info-aside { display: flex; flex-direction: column; gap: 16px; }
+
+  .aside-card {
+    background: white; padding: 22px 20px; border-left: 3px solid var(--amber);
+    box-shadow: 0 2px 14px rgba(26,18,8,0.06);
+  }
+
+  .aside-card-label { font-family: 'Bebas Neue', sans-serif; letter-spacing: 4px; font-size: 10px; color: var(--amber); margin-bottom: 6px; }
+  .aside-card-value { font-size: 14px; font-weight: 400; color: var(--ink); line-height: 1.5; }
+
+  /* ═══ PETA ═══ */
+  .peta-section { padding: 0 80px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .peta-img-wrap { position: relative; }
+  .peta-img-wrap img { width: 100%; height: auto; display: block; border: 3px solid var(--sand); box-shadow: 0 8px 32px rgba(26,18,8,0.12); }
+
+  .peta-img-wrap::before {
+    content: 'PETA WILAYAH'; position: absolute; top: -11px; left: 20px;
+    background: var(--rust); color: white;
+    font-family: 'Bebas Neue', sans-serif; letter-spacing: 3px; font-size: 10px;
+    padding: 3px 12px; z-index: 2;
+  }
+
+  .peta-info-list { display: flex; flex-direction: column; }
+
+  .peta-info-item {
+    padding: 18px 0; border-bottom: 1px solid var(--sand);
+    display: grid; grid-template-columns: 22px 1fr; gap: 16px; align-items: start;
+  }
+
+  .peta-info-item:last-child { border-bottom: none; }
+  .peta-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--amber); margin-top: 5px; }
+  .peta-info-title { font-weight: 500; font-size: 15px; margin-bottom: 4px; }
+  .peta-info-desc  { font-size: 13px; color: var(--warm-gray); line-height: 1.7; }
+
+  .kec-pills { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+
+  .kec-pill {
+    background: var(--ink); color: var(--cream);
+    font-family: 'Bebas Neue', sans-serif; letter-spacing: 3px; font-size: 11px;
+    padding: 8px 18px; border-left: 3px solid var(--amber);
+  }
+
+  /* 📍 CONNECTING DOTS */
+  .connecting-dots-wrap { padding: 48px 80px 0; position: relative; }
+
+  .connecting-dots-label {
+    font-family: 'Bebas Neue', sans-serif; letter-spacing: 5px; font-size: 11px;
+    color: var(--warm-gray); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .connecting-dots-label::before,
+  .connecting-dots-label::after { content: ''; flex: 1; height: 1px; background: var(--sand); }
+
+  #dots-canvas { display: block; width: 100%; height: 140px; border: 1px solid var(--sand); background: var(--ink); border-radius: 2px; }
+
+  /* ═══ BADAK ═══ */
+  .badak-layout { padding: 64px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .badak-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .fact-card {
+    background: var(--ink); padding: 22px 20px; border-top: 2px solid var(--amber);
+    transition: transform 0.3s; position: relative; overflow: hidden;
+  }
+
+  .fact-card::before {
+    content: ''; position: absolute; top: 50%; left: 50%;
+    width: 0; height: 0; border-radius: 50%;
+    background: rgba(232,160,35,0.12);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+  }
+
+  .fact-card:hover::before { width: 200px; height: 200px; }
+  .fact-card:hover { transform: translateY(-3px); }
+
+  .fact-num   { font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: var(--amber); line-height: 1; position: relative; z-index: 1; }
+  .fact-label { font-size: 12px; color: rgba(245,237,216,0.65); margin-top: 4px; line-height: 1.4; position: relative; z-index: 1; }
+
+  .badak-roles { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+
+  .role-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 14px; background: white; border-left: 3px solid var(--rust);
+    font-size: 14px; line-height: 1.6; color: var(--warm-gray);
+    box-shadow: 0 1px 8px rgba(26,18,8,0.05);
+  }
+
+  .role-icon { color: var(--rust); font-size: 14px; margin-top: 2px; flex-shrink: 0; }
+
+  /* 🔵 RIPPLE BANNER */
+  .ripple-banner {
+    position: relative; background: var(--ink);
+    padding: 48px 80px; overflow: hidden;
+    display: flex; align-items: center; gap: 48px;
+  }
+
+  .ripple-canvas-wrap { flex-shrink: 0; width: 200px; height: 200px; position: relative; }
+  #ripple-canvas { display: block; width: 200px; height: 200px; border-radius: 50%; }
+
+  .ripple-text { flex: 1; }
+  .ripple-text h3 { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 900; color: var(--cream); margin-bottom: 12px; line-height: 1.2; }
+  .ripple-text h3 em { font-style: italic; color: var(--amber); }
+  .ripple-text p { font-size: 14px; line-height: 1.8; color: rgba(245,237,216,0.65); }
+
+  /* ═══ BERAS BASAH ═══ */
+  .bb-intro { padding: 64px 80px 0; display: grid; grid-template-columns: 2fr 1fr; gap: 48px; align-items: start; }
+  .bb-attractions { padding: 48px 80px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+  .attr-card {
+    background: white; padding: 26px 22px; border-top: 3px solid var(--sand);
+    transition: all 0.3s; box-shadow: 0 2px 12px rgba(26,18,8,0.05);
+  }
+
+  .attr-card:hover { border-top-color: var(--rust); transform: translateY(-4px); }
+  .attr-icon  { font-size: 24px; margin-bottom: 12px; }
+  .attr-title { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+  .attr-desc  { font-size: 13px; color: var(--warm-gray); line-height: 1.75; }
+
+  .env-note {
+    margin: 0 80px 0;
+    background: rgba(201,75,42,0.07); border: 1px solid rgba(201,75,42,0.25);
+    border-left: 4px solid var(--rust); padding: 20px 24px;
+    font-size: 14px; color: var(--warm-gray); line-height: 1.7;
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+
+  .env-note-icon { font-size: 18px; color: var(--rust); flex-shrink: 0; }
+
+  /* ═══ FOOTER ═══ */
+  .footer-strip {
+    background: var(--ink); padding: 28px 80px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: relative; overflow: hidden;
+  }
+
+  .footer-strip::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--rust), var(--amber), var(--rust), transparent);
+    background-size: 300% 100%;
+    animation: gradientShift 8s ease infinite; opacity: 0.7;
+  }
+
+  .footer-left { font-family: 'Playfair Display', serif; font-size: 18px; font-style: italic; color: var(--amber); position: relative; z-index: 1; }
+  .footer-right { display: flex; gap: 32px; align-items: center; position: relative; z-index: 1; }
+  .footer-tag { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--warm-gray); font-family: 'Bebas Neue', sans-serif; }
+  .footer-badge { background: var(--rust); color: white; font-family: 'Bebas Neue', sans-serif; letter-spacing: 3px; font-size: 11px; padding: 6px 16px; text-decoration: none; }
+
+  .back-btn { font-family: 'Bebas Neue', sans-serif; letter-spacing: 3px; font-size: 11px; color: var(--sand); text-decoration: none; cursor: pointer; transition: color 0.2s; }
+  .back-btn:hover { color: var(--amber); }
+
+  /* ═══ ANIMATION BASE ═══ */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .content-card:nth-child(1) { animation-delay: 0.1s; }
+  .content-card:nth-child(2) { animation-delay: 0.2s; }
+  .content-card:nth-child(3) { animation-delay: 0.3s; }
+  .content-card:nth-child(4) { animation-delay: 0.4s; }
+  .content-card:nth-child(5) { animation-delay: 0.5s; }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--paper); }
+  ::-webkit-scrollbar-thumb { background: var(--sand); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--amber); }
+
+  .deco-band { height: 4px; background: linear-gradient(90deg, var(--rust) 0%, var(--amber) 50%, var(--rust) 100%); }
+
+  /* ===== 🔎 AI SEARCH (Navbar) ===== */
+  .ai-search { position: relative; display: flex; align-items: center; }
+
+  .ai-search-btn {
+    margin-left: 8px;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(232,160,35,0.25);
+    background: rgba(255,255,255,0.06);
+    color: var(--cream);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: transform .2s, background .2s, border-color .2s;
+  }
+  .ai-search-btn:hover {
+    transform: scale(1.05);
+    background: rgba(232,160,35,0.10);
+    border-color: rgba(232,160,35,0.45);
+  }
+
+  .ai-search-panel {
+    position: absolute;
+    right: 0;
+    top: 48px;
+    width: min(420px, calc(100vw - 40px));
+    background: rgba(26,18,8,0.97);
+    border: 1px solid rgba(232,160,35,0.25);
+    box-shadow: 0 14px 50px rgba(0,0,0,0.45);
+    border-radius: 12px;
+    padding: 14px;
+    display: none;
+    backdrop-filter: blur(12px);
+    z-index: 9999;
+  }
+
+  .ai-search-panel.open { display: block; animation: fadeInUp .18s ease both; }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .ai-search-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .ai-search-title {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 4px; font-size: 13px;
+    color: var(--amber);
+  }
+
+  .ai-search-close {
+    border: none;
+    background: rgba(255,255,255,0.08);
+    color: var(--cream);
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background .2s;
+  }
+  .ai-search-close:hover { background: rgba(255,255,255,0.15); }
+
+  .ai-search-input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(217,201,168,0.25);
+    background: rgba(255,255,255,0.06);
+    color: var(--cream);
+    outline: none;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    transition: border-color .2s;
+  }
+  .ai-search-input:focus { border-color: rgba(232,160,35,0.5); }
+  .ai-search-input::placeholder { color: rgba(245,237,216,0.45); }
+
+  .ai-search-hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: rgba(245,237,216,0.55);
+    line-height: 1.5;
+  }
+
+  .ai-search-results {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(232,160,35,0.3) transparent;
+  }
+
+  .ai-search-item {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(217,201,168,0.18);
+    background: rgba(255,255,255,0.05);
+    cursor: pointer;
+    transition: transform .15s, background .15s, border-color .15s;
+  }
+  .ai-search-item:hover {
+    transform: translateY(-1px);
+    background: rgba(232,160,35,0.08);
+    border-color: rgba(232,160,35,0.35);
+  }
+
+  .ai-search-topline {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px;
+  }
+  .ai-search-page {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 3px; font-size: 11px;
+    color: var(--sand);
+  }
+  .ai-search-score {
+    font-size: 10px;
+    color: rgba(245,237,216,0.4);
+    background: rgba(232,160,35,0.1);
+    border: 1px solid rgba(232,160,35,0.2);
+    padding: 1px 7px; border-radius: 20px;
+  }
+  .ai-search-snippet {
+    margin-top: 6px;
+    font-size: 13px;
+    color: rgba(245,237,216,0.75);
+    line-height: 1.55;
+  }
+  .ai-mark {
+    background: rgba(232,160,35,0.25);
+    border-bottom: 1px solid rgba(232,160,35,0.55);
+    padding: 0 2px;
+    border-radius: 3px;
+    color: var(--cream);
+  }
+
+  /* ══════════════════════════════════════
+     🖱️ CUSTOM CURSOR
+  ══════════════════════════════════════ */
+  * { cursor: none !important; }
+
+  #cursor-dot {
+    position: fixed; pointer-events: none; z-index: 99999;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--amber);
+    transform: translate(-50%, -50%);
+    transition: transform 0.08s ease, background 0.2s, width 0.2s, height 0.2s;
+    will-change: left, top;
+  }
+
+  #cursor-ring {
+    position: fixed; pointer-events: none; z-index: 99998;
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 1.5px solid rgba(232,160,35,0.5);
+    transform: translate(-50%, -50%);
+    transition: left 0.12s ease, top 0.12s ease, width 0.2s, height 0.2s, border-color 0.2s, opacity 0.2s;
+    will-change: left, top;
+  }
+
+  body.cursor-hover #cursor-dot  { width: 12px; height: 12px; background: var(--rust); }
+  body.cursor-hover #cursor-ring { width: 44px; height: 44px; border-color: rgba(201,75,42,0.6); }
+  body.cursor-click #cursor-dot  { transform: translate(-50%,-50%) scale(0.6); }
+
+  /* ══════════════════════════════════════
+     📊 SCROLL PROGRESS BAR
+  ══════════════════════════════════════ */
+  #scroll-progress {
+    position: fixed; top: 62px; left: 0; right: 0; z-index: 199;
+    height: 3px; width: 0%;
+    background: linear-gradient(90deg, var(--rust), var(--amber));
+    transition: width 0.1s linear;
+    box-shadow: 0 0 8px rgba(232,160,35,0.5);
+  }
+
+  /* ══════════════════════════════════════
+     🔝 BACK TO TOP BUTTON
+  ══════════════════════════════════════ */
+  #back-to-top {
+    position: fixed; bottom: 28px; right: 28px; z-index: 300;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--ink); border: 1.5px solid rgba(232,160,35,0.4);
+    color: var(--amber); font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: none !important;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s, border-color 0.2s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+
+  #back-to-top.visible { opacity: 1; pointer-events: auto; }
+  #back-to-top:hover   { border-color: var(--amber); transform: translateY(-3px) scale(1.08); }
+
+  /* ══════════════════════════════════════
+     ⏱️ READING TIME — di bawah sec-banner
+  ══════════════════════════════════════ */
+  .reading-time-bar {
+    background: var(--ink); padding: 10px 80px;
+    display: flex; align-items: center; gap: 16px;
+    border-bottom: 1px solid rgba(232,160,35,0.1);
+  }
+
+  .reading-time-badge {
+    display: flex; align-items: center; gap: 7px;
+    font-family: 'Bebas Neue', sans-serif; letter-spacing: 3px; font-size: 10px;
+    color: rgba(245,237,216,0.5);
+  }
+
+  .reading-time-badge span { color: var(--amber); }
+
+  /* ══════════════════════════════════════
+     🔔 TOAST NOTIFICATION
+  ══════════════════════════════════════ */
+  #toast-container {
+    position: fixed; top: 78px; left: 50%; transform: translateX(-50%);
+    z-index: 9998; display: flex; flex-direction: column; gap: 8px;
+    pointer-events: none;
+  }
+
+  .toast {
+    background: rgba(26,18,8,0.95); border: 1px solid rgba(232,160,35,0.3);
+    color: var(--cream); font-size: 12px;
+    font-family: 'Bebas Neue', sans-serif; letter-spacing: 2px;
+    padding: 9px 20px; border-radius: 4px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.3);
+    display: flex; align-items: center; gap: 8px;
+    animation: toastIn 0.3s cubic-bezier(0.34,1.56,0.64,1) both;
+    pointer-events: none;
+  }
+
+  .toast.out { animation: toastOut 0.3s ease both; }
+
+  @keyframes toastIn  { from { opacity:0; transform:translateY(-10px) scale(0.95); } to { opacity:1; transform:translateY(0) scale(1); } }
+  @keyframes toastOut { from { opacity:1; transform:translateY(0); } to { opacity:0; transform:translateY(-8px); } }
+
+  /* ══════════════════════════════════════
+     🔢 VISITOR COUNTER — di hero home
+  ══════════════════════════════════════ */
+  .visitor-counter {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(26,18,8,0.7); border: 1px solid rgba(232,160,35,0.2);
+    padding: 8px 16px; border-radius: 3px; backdrop-filter: blur(8px);
+    margin-top: 20px;
+  }
+
+  .visitor-counter-label {
+    font-family: 'Bebas Neue', sans-serif; letter-spacing: 3px;
+    font-size: 10px; color: rgba(245,237,216,0.5);
+  }
+
+  .visitor-counter-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 18px;
+    color: var(--amber); letter-spacing: 2px;
+    animation: countUp 0.6s ease both;
+  }
+
+  @keyframes countUp { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ══════════════════════════════════════
+     ❤️ LIKE / REACTION BUTTON
+  ══════════════════════════════════════ */
+  .reaction-bar {
+    padding: 20px 80px 0;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .reaction-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: white; border: 1.5px solid var(--sand);
+    border-radius: 24px; padding: 8px 16px;
+    font-size: 13px; cursor: none !important;
+    transition: all 0.25s; color: var(--warm-gray);
+    box-shadow: 0 2px 8px rgba(26,18,8,0.06);
+  }
+
+  .reaction-btn:hover    { border-color: var(--amber); color: var(--ink); transform: scale(1.05); }
+  .reaction-btn.reacted  { background: rgba(232,160,35,0.12); border-color: var(--amber); color: var(--ink); }
+  .reaction-btn .r-count { font-family: 'Bebas Neue', sans-serif; font-size: 13px; letter-spacing: 1px; }
+  .reaction-btn.pop      { animation: reactionPop 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+
+  @keyframes reactionPop { 0%,100% { transform:scale(1); } 50% { transform:scale(1.22); } }
+
+  .reaction-label {
+    font-family: 'Bebas Neue', sans-serif; letter-spacing: 3px; font-size: 10px;
+    color: var(--warm-gray);
+  }
+
+  /* ══════════════════════════════════════
+     🧠 TRIVIA KUIS BONTANG
+  ══════════════════════════════════════ */
+  .trivia-section {
+    padding: 48px 80px 0;
+  }
+
+  .trivia-card {
+    background: var(--ink); border: 1px solid rgba(232,160,35,0.2);
+    padding: 36px 40px; border-radius: 4px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    position: relative; overflow: hidden;
+  }
+
+  .trivia-card::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 220px; height: 220px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,160,35,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .trivia-label {
+    font-family: 'Bebas Neue', sans-serif; letter-spacing: 5px; font-size: 11px;
+    color: var(--rust); margin-bottom: 6px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .trivia-label::before { content:''; width:18px; height:1.5px; background:var(--rust); }
+
+  .trivia-q-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 11px; letter-spacing: 3px;
+    color: rgba(245,237,216,0.35); margin-bottom: 10px;
+  }
+
+  .trivia-question {
+    font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700;
+    color: var(--cream); line-height: 1.4; margin-bottom: 24px;
+  }
+
+  .trivia-options {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .trivia-opt {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(217,201,168,0.15);
+    color: rgba(245,237,216,0.8); border-radius: 4px;
+    padding: 12px 16px; text-align: left; font-size: 14px;
+    cursor: none !important; transition: all 0.2s; line-height: 1.4;
+  }
+
+  .trivia-opt:hover:not(:disabled)  { background: rgba(232,160,35,0.1); border-color: rgba(232,160,35,0.35); color: var(--cream); }
+  .trivia-opt.correct  { background: rgba(74,222,128,0.15); border-color: #4ade80; color: #4ade80; }
+  .trivia-opt.wrong    { background: rgba(248,113,113,0.15); border-color: #f87171; color: #f87171; }
+  .trivia-opt:disabled { opacity: 0.7; }
+
+  .trivia-feedback {
+    min-height: 22px; font-size: 13px; color: rgba(245,237,216,0.6);
+    margin-bottom: 16px; line-height: 1.5;
+  }
+
+  .trivia-progress {
+    display: flex; gap: 6px; margin-bottom: 20px;
+  }
+
+  .trivia-pip {
+    height: 3px; flex: 1; background: rgba(255,255,255,0.1); border-radius: 2px;
+    transition: background 0.3s;
+  }
+  .trivia-pip.done    { background: var(--amber); }
+  .trivia-pip.correct { background: #4ade80; }
+  .trivia-pip.wrong   { background: #f87171; }
+
+  .trivia-btn {
+    font-family: 'Bebas Neue', sans-serif; letter-spacing: 3px; font-size: 12px;
+    padding: 11px 28px; border: none; cursor: none !important;
+    transition: all 0.25s;
+  }
+  .trivia-btn-next   { background: var(--amber); color: var(--ink); }
+  .trivia-btn-next:hover  { background: #f0a800; transform: translateY(-1px); }
+  .trivia-btn-reset  { background: rgba(255,255,255,0.07); border: 1px solid rgba(217,201,168,0.2); color: var(--sand); margin-left: 10px; }
+  .trivia-btn-reset:hover { background: rgba(255,255,255,0.12); }
+
+  .trivia-result {
+    text-align: center; padding: 20px 0 8px;
+    animation: fadeSlideUp 0.5s ease both;
+  }
+
+  .trivia-result-score {
+    font-family: 'Bebas Neue', sans-serif; font-size: 56px;
+    color: var(--amber); line-height: 1;
+  }
+
+  .trivia-result-msg {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 18px; color: rgba(245,237,216,0.75); margin-top: 8px;
+  }
+
+  /* ══════════════════════════════════════
+     🔤 FONT SIZE TOGGLE
+  ══════════════════════════════════════ */
+  .font-size-ctrl {
+    display: flex; align-items: center; gap: 2px;
+    margin-left: 6px;
+  }
+
+  .font-btn {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(232,160,35,0.18);
+    color: var(--sand); border-radius: 3px;
+    padding: 5px 9px; font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px; letter-spacing: 1px; cursor: none !important;
+    transition: all 0.2s;
+  }
+  .font-btn:hover { background: rgba(232,160,35,0.1); color: var(--amber); border-color: rgba(232,160,35,0.4); }
+
+  /* Ukuran font yang diterapkan ke konten */
+  body.fs-small  { font-size: 13px; }
+  body.fs-normal { font-size: 16px; }
+  body.fs-large  { font-size: 19px; }
+
+  /* ══════════════════════════════════════
+     ⌨️ KEYBOARD SHORTCUT — hint panel
+  ══════════════════════════════════════ */
+  #kb-hint {
+    position: fixed; bottom: 80px; right: 28px; z-index: 400;
+    background: rgba(26,18,8,0.96); border: 1px solid rgba(232,160,35,0.25);
+    border-radius: 6px; padding: 14px 18px;
+    display: none; flex-direction: column; gap: 8px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    animation: fadeSlideUp 0.3s ease both;
+  }
+
+  #kb-hint.visible { display: flex; }
+
+  .kb-row {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; color: rgba(245,237,216,0.65);
+  }
+
+  .kb-key {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px; padding: 2px 8px; min-width: 26px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 11px; letter-spacing: 1px;
+    color: var(--amber); box-shadow: 0 2px 0 rgba(0,0,0,0.3);
+  }
+
+  .kb-help-btn {
+    position: fixed; bottom: 28px; right: 82px; z-index: 300;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--ink); border: 1.5px solid rgba(232,160,35,0.25);
+    color: rgba(245,237,216,0.5); font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: none !important;
+    transition: all 0.25s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  }
+  .kb-help-btn:hover { border-color: var(--amber); color: var(--amber); transform: scale(1.08); }
+
+  /* ══════════════════════════════════════
+     ⏳ LOADING SCREEN
+  ══════════════════════════════════════ */
+  #loading-screen {
+    position: fixed; inset: 0; z-index: 99999;
+    background: var(--ink);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 24px;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+  }
+  #loading-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+  .loading-logo { height: 64px; filter: drop-shadow(0 0 16px rgba(232,160,35,0.5)); animation: loadingPulse 1.5s ease-in-out infinite; }
+  .loading-title { font-family: 'Bebas Neue', sans-serif; letter-spacing: 8px; font-size: 22px; color: var(--cream); }
+  .loading-sub   { font-size: 12px; color: var(--warm-gray); letter-spacing: 2px; }
+
+  .loading-bar-wrap { width: 200px; height: 2px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+  .loading-bar      { height: 100%; width: 0%; background: linear-gradient(90deg, var(--rust), var(--amber)); border-radius: 2px; transition: width 0.1s linear; }
+
+  @keyframes loadingPulse { 0%,100%{transform:scale(1);opacity:0.8} 50%{transform:scale(1.08);opacity:1} }
+
+  /* ══════════════════════════════════════
+     🌙 DARK / LIGHT MODE TOGGLE
+  ══════════════════════════════════════ */
+  .nav-theme-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(232,160,35,0.2);
+    color: var(--sand); font-size: 14px; cursor: none !important;
+    transition: all 0.25s; margin-left: 4px; flex-shrink: 0;
+  }
+  .nav-theme-btn:hover { background: rgba(232,160,35,0.12); border-color: rgba(232,160,35,0.4); }
+
+  /* Light mode overrides */
+  body.light-mode {
+    --ink:       #F5EDD8;
+    --cream:     #1A1208;
+    --paper:     #FFFDF7;
+    --warm-gray: #5A4F3E;
+    --sand:      #A89070;
+    background: #FFFDF7;
+    color: #1A1208;
+  }
+  body.light-mode .navbar       { background: rgba(245,237,216,0.96); border-bottom-color: rgba(201,75,42,0.2); }
+  body.light-mode .nav-btn      { color: #3A2A18; }
+  body.light-mode .nav-logo-text{ color: #1A1208; }
+  body.light-mode .nav-logo-sub { color: var(--rust); }
+  body.light-mode .nav-sep      { color: rgba(26,18,8,0.2); }
+  body.light-mode .hero-left    { background: #2a1a0a; }
+  body.light-mode .quick-nav    { background: #2a1a0a; }
+  body.light-mode .content-card { background: #fff; }
+  body.light-mode .seq-item     { background: #FFFDF7; }
+  body.light-mode .footer-strip { background: #2a1a0a; }
+
+  /* ══════════════════════════════════════
+     🖼️ LIGHTBOX FOTO
+  ══════════════════════════════════════ */
+  .lightbox-trigger { cursor: none !important; position: relative; overflow: hidden; }
+  .lightbox-trigger::after {
+    content: '🔍'; position: absolute; bottom: 12px; right: 12px;
+    background: rgba(26,18,8,0.7); color: var(--amber);
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; opacity: 0; transition: opacity 0.25s;
+    pointer-events: none;
+  }
+  .lightbox-trigger:hover::after { opacity: 1; }
+
+  #lightbox-overlay {
+    position: fixed; inset: 0; z-index: 10000;
+    background: rgba(10,6,2,0.92); backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  #lightbox-overlay.open { display: flex; animation: fadeIn 0.25s ease both; }
+
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+  #lightbox-img {
+    max-width: 90vw; max-height: 85vh; object-fit: contain;
+    border: 2px solid rgba(232,160,35,0.3);
+    box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+    animation: lightboxIn 0.3s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+
+  @keyframes lightboxIn { from{transform:scale(0.88);opacity:0} to{transform:scale(1);opacity:1} }
+
+  #lightbox-close {
+    position: absolute; top: 20px; right: 24px;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+    color: white; width: 40px; height: 40px; border-radius: 50%;
+    font-size: 18px; cursor: none !important;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  #lightbox-close:hover { background: rgba(201,75,42,0.5); }
+
+  #lightbox-caption {
+    position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: rgba(26,18,8,0.8); color: var(--cream);
+    font-family: 'Bebas Neue', sans-serif; letter-spacing: 3px; font-size: 11px;
+    padding: 6px 18px; border-radius: 20px; white-space: nowrap;
+    border: 1px solid rgba(232,160,35,0.2);
+  }
+
+  /* ══════════════════════════════════════
+     📋 COPY TO CLIPBOARD
+  ══════════════════════════════════════ */
+  .copy-btn {
+    position: absolute; top: 12px; right: 12px;
+    background: rgba(232,160,35,0.1); border: 1px solid rgba(232,160,35,0.25);
+    color: rgba(232,160,35,0.7); border-radius: 4px;
+    padding: 4px 10px; font-size: 10px; font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px; cursor: none !important;
+    opacity: 0; transition: all 0.2s;
+  }
+  .content-card:hover .copy-btn { opacity: 1; }
+  .copy-btn:hover { background: rgba(232,160,35,0.2); color: var(--amber); }
+  .copy-btn.copied { background: rgba(74,222,128,0.15); border-color: #4ade80; color: #4ade80; }
+
+  /* ══════════════════════════════════════
+     📤 SHARE BUTTON
+  ══════════════════════════════════════ */
+  .share-bar {
+    padding: 16px 80px;
+    display: flex; align-items: center; gap: 10px;
+    border-top: 1px solid var(--sand);
+    background: var(--paper);
+  }
+  .share-label { font-family: 'Bebas Neue', sans-serif; letter-spacing: 3px; font-size: 10px; color: var(--warm-gray); }
+  .share-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; border-radius: 20px; font-size: 12px;
+    border: 1.5px solid var(--sand); background: white;
+    cursor: none !important; transition: all 0.2s; color: var(--warm-gray);
+  }
+  .share-btn:hover       { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(26,18,8,0.1); }
+  .share-btn.share-wa    { border-color: #25d366; color: #25d366; }
+  .share-btn.share-wa:hover   { background: #25d36615; }
+  .share-btn.share-tw    { border-color: #1da1f2; color: #1da1f2; }
+  .share-btn.share-tw:hover   { background: #1da1f215; }
+  .share-btn.share-copy  { border-color: var(--amber); color: var(--amber); }
+  .share-btn.share-copy:hover { background: rgba(232,160,35,0.08); }
+</style>
+</head>
+<body>
+
+<!-- ⏳ LOADING SCREEN -->
+<div id="loading-screen">
+  <img class="loading-logo" src="https://img.sanishtech.com/u/7f7c0a9ff1143573b23457d4f7bab8f4.png" alt="Logo">
+  <div class="loading-title">Kota Bontang</div>
+  <div class="loading-sub">Touring Vlog · Rafly Adhitya</div>
+  <div class="loading-bar-wrap"><div class="loading-bar" id="loadingBar"></div></div>
+</div>
+
+<!-- 🖼️ LIGHTBOX OVERLAY -->
+<div id="lightbox-overlay" onclick="closeLightbox(event)">
+  <button id="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="">
+  <div id="lightbox-caption"></div>
+</div>
+
+<!-- 🖱️ CUSTOM CURSOR -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- 📊 SCROLL PROGRESS BAR -->
+<div id="scroll-progress"></div>
+
+<!-- 🔝 BACK TO TOP -->
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Kembali ke atas">↑</button>
+
+<!-- 🔔 TOAST NOTIFICATION container -->
+<div id="toast-container"></div>
+
+<!-- ⌨️ KEYBOARD SHORTCUT hint panel -->
+<div id="kb-hint">
+  <div style="font-family:'Bebas Neue',sans-serif;letter-spacing:3px;font-size:10px;color:var(--amber);margin-bottom:4px;">KEYBOARD SHORTCUTS</div>
+  <div class="kb-row"><span class="kb-key">1</span> Beranda</div>
+  <div class="kb-row"><span class="kb-key">2</span> Tentang Bontang</div>
+  <div class="kb-row"><span class="kb-key">3</span> PT Badak NGL</div>
+  <div class="kb-row"><span class="kb-key">4</span> Beras Basah</div>
+  <div class="kb-row"><span class="kb-key">5</span> Peta Bontang</div>
+  <div class="kb-row"><span class="kb-key">F</span> Mode Fokus</div>
+  <div class="kb-row"><span class="kb-key">S</span> AI Search</div>
+  <div class="kb-row"><span class="kb-key">?</span> Tampilkan/Sembunyikan ini</div>
+</div>
+<!-- ⌨️ Tombol ? untuk buka/tutup kb-hint -->
+<button class="kb-help-btn" onclick="toggleKbHint()" title="Keyboard shortcuts">?</button>
+
+<!-- ══════════════════════════════════════
+     🎯 FOCUS MODE — badge fixed bottom
+     Muncul saat focus mode aktif
+══════════════════════════════════════ -->
+<div class="focus-badge">
+  <span>👁</span> MODE FOKUS AKTIF — KLIK LAGI UNTUK KELUAR
+</div>
+
+<!-- ══════════════════════════════════════
+     STICKY NAVBAR
+     Sekarang berisi: Logo, Nav links,
+     Raxzie AI btn, Focus mode btn, YT btn
+══════════════════════════════════════ -->
+<nav class="navbar">
+  <!-- Logo -->
+  <div class="nav-logo" onclick="showPage('home')">
+    <img src="https://img.sanishtech.com/u/7f7c0a9ff1143573b23457d4f7bab8f4.png" alt="Logo Kota Bontang">
+    <div>
+      <span class="nav-logo-text">Kota Bontang</span>
+      <span class="nav-logo-sub">Touring Vlog · Rafly Adhitya</span>
+    </div>
+  </div>
+
+  <!-- Navigation links -->
+  <div class="nav-links">
+    <a class="nav-btn" onclick="showPage('home')">Beranda</a>
+    <span class="nav-sep">|</span>
+    <a class="nav-btn" onclick="showPage('tentang')">Tentang</a>
+    <span class="nav-sep">|</span>
+    <a class="nav-btn" onclick="showPage('sejarah')">PT Badak</a>
+    <span class="nav-sep">|</span>
+    <a class="nav-btn" onclick="showPage('beras')">Beras Basah</a>
+    <span class="nav-sep">|</span>
+    <a class="nav-btn" onclick="showPage('peta')">Peta</a>
+
+    <!-- 🤖 RAXZIE AI Button — menonjol dengan warna biru gelap + border amber -->
+    <button class="nav-raxzie-btn" onclick="toggleRaxzie()">
+      <div class="nav-raxzie-dot"></div>
+      RAXZIE AI
+    </button>
+
+    <!-- 🎯 MODE FOKUS button -->
+    <button class="nav-focus-btn" onclick="toggleFocusMode()" id="focusBtn">
+      <span id="focusIcon">🔍</span>
+      <span id="focusText">FOKUS</span>
+    </button>
+
+    <!-- 🌙 DARK/LIGHT MODE TOGGLE -->
+    <button class="nav-theme-btn" id="themeBtn" onclick="toggleTheme()" title="Ganti tema">🌙</button>
+
+    <!-- 🔤 FONT SIZE TOGGLE -->
+    <div class="font-size-ctrl">
+      <button class="font-btn" onclick="setFontSize('small')"  title="Kecilkan teks">A−</button>
+      <button class="font-btn" onclick="setFontSize('normal')" title="Ukuran normal">A</button>
+      <button class="font-btn" onclick="setFontSize('large')"  title="Besarkan teks">A+</button>
+    </div>
+
+    <!-- 🔎 AI SEARCH — panel pencarian cerdas -->
+    <div class="ai-search">
+      <button class="ai-search-btn" onclick="toggleAISearch()" aria-label="Buka pencarian AI">🔎</button>
+      <div id="aiSearchPanel" class="ai-search-panel" aria-hidden="true">
+        <div class="ai-search-head">
+          <div class="ai-search-title">AI Search</div>
+          <button class="ai-search-close" onclick="toggleAISearch(false)" aria-label="Tutup">✕</button>
+        </div>
+        <input
+          id="aiSearchInput"
+          class="ai-search-input"
+          type="text"
+          placeholder="Cari: 'Beras Basah', 'Badak', 'Kota Taman'..."
+          oninput="aiSearchRun(this.value)"
+          onkeydown="aiSearchKey(event)"
+          autocomplete="off"
+        />
+        <div id="aiSearchHint" class="ai-search-hint">Ketik minimal 2 huruf untuk mencari di seluruh halaman.</div>
+        <div id="aiSearchResults" class="ai-search-results"></div>
+      </div>
+    </div>
+
+    <!-- ▶ YOUTUBE — link langsung ke vlog -->
+    <a class="nav-yt" href="https://youtu.be/v2wXWxZwU50?si=fjAq8ub1i4e22NS1" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1C4.5 20.4 12 20.4 12 20.4s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+      Tonton
+    </a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     🤖 RAXZIE AI — Modal Panel
+     Fitur tanya-jawab AI tentang Bontang
+══════════════════════════════════════ -->
+<div class="raxzie-overlay" id="raxzieOverlay" onclick="closeRaxzieIfOverlay(event)">
+  <div class="raxzie-panel">
+
+    <!-- Header panel -->
+    <div class="raxzie-header">
+      <div class="raxzie-avatar">🤖</div>
+      <div class="raxzie-header-text">
+        <div class="raxzie-name">Raxzie AI</div>
+        <div class="raxzie-tagline">Asisten Pintar · Kota Bontang</div>
+      </div>
+      <div class="raxzie-status">
+        <div class="raxzie-status-dot"></div>
+        AKTIF
+      </div>
+      <button class="raxzie-close" onclick="toggleRaxzie()">✕</button>
+    </div>
+
+    <!-- Error banner (muncul jika API gagal) -->
+    <div class="raxzie-error" id="raxzieError">
+      ⚠️ Gagal terhubung ke Raxzie AI. Pastikan kamu terhubung ke internet dan API key valid.
+      <br>Error: <span id="raxzieErrorMsg"></span>
+    </div>
+
+    <!-- Area pesan -->
+    <div class="raxzie-messages" id="raxzieMessages">
+      <!-- Pesan sambutan awal -->
+      <div class="raxzie-msg ai">
+        <div class="raxzie-msg-avatar">🤖</div>
+        <div class="raxzie-msg-bubble">
+          Halo! Aku <strong>Raxzie AI</strong> — asisten khusus untuk website Touring Kota Bontang ini. 🌊<br><br>
+          Tanya aku tentang apa saja soal <strong>Kota Bontang</strong> — sejarahnya, PT Badak NGL, Pantai Beras Basah, rute wisata, atau hal lainnya!
+        </div>
+      </div>
+    </div>
+
+    <!-- Typing indicator -->
+    <div class="raxzie-typing" id="raxzieTyping">
+      <div class="raxzie-msg-avatar" style="background:linear-gradient(135deg,#E8A023,#C94B2A);width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;">🤖</div>
+      <div style="display:flex;gap:4px;align-items:center;padding:8px 12px;background:rgba(255,255,255,0.06);border:1px solid rgba(232,160,35,0.15);border-radius:4px;">
+        <div class="raxzie-typing-dot"></div>
+        <div class="raxzie-typing-dot"></div>
+        <div class="raxzie-typing-dot"></div>
+      </div>
+    </div>
+
+    <!-- Tombol quick prompt — kontekstual tentang Bontang -->
+    <div class="raxzie-quick">
+      <button class="raxzie-quick-btn" onclick="raxzieQuickSend('Ceritakan sejarah singkat Kota Bontang')">📜 Sejarah Bontang</button>
+      <button class="raxzie-quick-btn" onclick="raxzieQuickSend('Apa itu PT Badak NGL dan apa perannya bagi Bontang?')">🏭 PT Badak NGL</button>
+      <button class="raxzie-quick-btn" onclick="raxzieQuickSend('Apa keunikan Pantai Beras Basah?')">🏖️ Beras Basah</button>
+      <button class="raxzie-quick-btn" onclick="raxzieQuickSend('Apa saja tempat wisata menarik di Kota Bontang?')">🗺️ Wisata Bontang</button>
+    </div>
+
+    <!-- Input area -->
+    <div class="raxzie-input-area">
+      <textarea
+        class="raxzie-input"
+        id="raxzieInput"
+        placeholder="Tanya soal Bontang..."
+        rows="1"
+        onkeydown="raxzieKeyDown(event)"
+        oninput="autoResizeTextarea(this)"
+      ></textarea>
+      <button class="raxzie-send" onclick="raxzieSend()" title="Kirim">
+        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: HOME
+══════════════════════════════════════ -->
+<div id="page-home" class="section-page active">
+
+  <!-- Photo Hero dengan Particle Canvas -->
+  <div class="photo-hero lightbox-trigger" onclick="openLightbox(this.querySelector('img'))" style="cursor:none!important;">
+    <canvas id="particle-canvas" style="position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;"></canvas>
+    <img src="https://img.sanishtech.com/u/094eb9218a25f64827c583716b700849.jpg" alt="Kota Bontang" style="pointer-events:none;">
+    <div class="photo-hero-overlay">
+      <h1 class="photo-hero-title">Touring<br><em>Kota Bontang</em></h1>
+      <div class="photo-hero-badge">
+        <div class="photo-hero-stamp">TEKS PRA-VLOG · IX E · 2025</div>
+        <div class="photo-hero-name">Rafly Adhitya &nbsp;·&nbsp; Kelas IX E</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Nav — link YouTube sudah mengarah ke vlog -->
+  <div class="quick-nav">
+    <a class="qnav-btn" onclick="showPage('tentang')">🏙️ &nbsp;Tentang Bontang</a>
+    <div class="qnav-divider"></div>
+    <a class="qnav-btn" onclick="showPage('sejarah')">🏭 &nbsp;PT Badak NGL</a>
+    <div class="qnav-divider"></div>
+    <a class="qnav-btn" onclick="showPage('beras')">🏖️ &nbsp;Beras Basah</a>
+    <div class="qnav-divider"></div>
+    <a class="qnav-btn" onclick="showPage('peta')">🗺️ &nbsp;Peta Bontang</a>
+    <!-- ▶ Link YouTube → vlog Rafly Adhitya -->
+    <a class="qnav-yt" href="https://youtu.be/v2wXWxZwU50?si=fjAq8ub1i4e22NS1" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1C4.5 20.4 12 20.4 12 20.4s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+      Tonton di YouTube
+    </a>
+  </div>
+
+  <!-- Hero split panel -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="stamp">TEKS PRA-VLOG · IX E · 2025</div>
+      <h1 class="hero-title">Touring<br><em>Kota</em><br>Bontang</h1>
+      <p class="hero-subtitle">Menjelajahi sudut-sudut kota yang menarik dan bernilai edukatif—dari tata kota, aktivitas masyarakat, hingga sejarah yang melekat di setiap jalan dan kawasan.</p>
+      <div class="hero-meta">
+        <div class="meta-item"><span class="meta-label">Nama</span><span class="meta-value">Rafly Adhitya</span></div>
+        <div class="meta-item"><span class="meta-label">Kelas</span><span class="meta-value">IX E</span></div>
+        <div class="meta-item"><span class="meta-label">Platform</span><span class="meta-value">YouTube</span></div>
+        <div class="meta-item"><span class="meta-label">Durasi</span><span class="meta-value">±2 Menit</span></div>
+      </div>
+      <!-- 🔢 VISITOR COUNTER -->
+      <div class="visitor-counter">
+        <span class="visitor-counter-label">👁 Pengunjung</span>
+        <span class="visitor-counter-num" id="visitorNum">—</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="route-card">
+        <div class="route-card-title">Rute Perjalanan</div>
+        <div class="route-list">
+          <div class="route-item"><span class="route-num">01</span><span class="route-dot"></span><span class="route-name">Jalan Habibon</span></div>
+          <div class="route-item"><span class="route-num">02</span><span class="route-dot"></span><span class="route-name">Bontang Kuala</span></div>
+          <div class="route-item"><span class="route-num">03</span><span class="route-dot"></span><span class="route-name">Kawasan Malioboro</span></div>
+          <div class="route-item"><span class="route-num">04</span><span class="route-dot"></span><span class="route-name">Jalan Ahmad Yani</span></div>
+          <div class="route-item"><span class="route-num">05</span><span class="route-dot"></span><span class="route-name">Tanjung Laut</span></div>
+          <div class="route-item"><span class="route-num">06</span><span class="route-dot"></span><span class="route-name">Berbas</span></div>
+          <div class="route-item"><span class="route-num">07</span><span class="route-dot"></span><span class="route-name">Pisangan</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"><span>Detail Kegiatan</span></div>
+
+  <!-- Cards grid -->
+  <section class="main">
+    <div class="content-card" style="position:relative;">
+      <button class="copy-btn" onclick="copyCardText(this)">SALIN</button>
+      <div class="card-label">Latar Belakang</div>
+      <h2 class="card-title">Mengenal Kota Sendiri</h2>
+      <p class="card-body">Kota Bontang memiliki berbagai sudut yang menarik dan bernilai edukatif. Namun, masih banyak remaja yang belum mengenal secara mendalam lingkungan kotanya. Vlog ini hadir sebagai sarana edukasi sekaligus dokumentasi visual.</p>
+    </div>
+    <div class="content-card" style="position:relative;">
+      <button class="copy-btn" onclick="copyCardText(this)">SALIN</button>
+      <div class="card-label">Tema & Jenis</div>
+      <h2 class="card-title">Vlog Perjalanan</h2>
+      <p class="card-body">Berkeliling Kota Bontang sambil menyoroti berbagai jalan, bangunan, serta kawasan yang memiliki ciri khas—termasuk lokasi yang menyerupai suasana kawasan Malioboro, Jogja.</p>
+    </div>
+    <div class="content-card accent" style="position:relative;">
+      <button class="copy-btn" onclick="copyCardText(this)">SALIN</button>
+      <div class="card-label">Target Penonton</div>
+      <h2 class="card-title" style="color:var(--cream);">Kalangan Remaja</h2>
+      <p class="card-body">Konten disajikan dengan gaya sederhana, singkat, dan mudah dipahami—sesuai dengan minat dan karakteristik remaja masa kini yang aktif di media digital.</p>
+    </div>
+    <div class="content-card wide" style="position:relative;">
+      <button class="copy-btn" onclick="copyCardText(this)">SALIN</button>
+      <div class="card-label">Tujuan Pembuatan</div>
+      <h2 class="card-title">Memperkenalkan, Mengedukasi & Menginspirasi</h2>
+      <p class="card-body">Vlog ini bertujuan memperkenalkan Kota Bontang secara lebih luas, menambah wawasan penonton mengenai berbagai kawasan, serta menumbuhkan rasa peduli dan bangga terhadap lingkungan tempat tinggal. Penjelasan mencakup nama jalan, kondisi lingkungan, dan informasi tambahan seperti sejarah atau keunikan setiap lokasi.</p>
+    </div>
+    <div class="content-card" style="position:relative;">
+      <button class="copy-btn" onclick="copyCardText(this)">SALIN</button>
+      <div class="card-label">Perlengkapan</div>
+      <h2 class="card-title">Alat Produksi</h2>
+      <p class="card-body">Kamera sebagai alat perekam video utama, serta tripod untuk menjaga kestabilan gambar agar hasil video terlihat rapi dan profesional. Satu hari penuh untuk proses pengambilan gambar.</p>
+    </div>
+  </section>
+
+  <!-- 🌊 GELOMBANG LAUT — transisi antara section cards dan sequence -->
+  <div class="wave-divider" style="height:80px;margin-top:40px;">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="height:80px;">
+      <path d="M0,70 C300,40 600,80 900,70 C1100,60 1300,75 1440,70 L1440,80 L0,80 Z" fill="rgba(201,75,42,0.12)"/>
+      <path d="M0,60 C200,20 400,80 600,60 C800,20 1000,80 1200,60 C1300,40 1380,70 1440,60 L1440,80 L0,80 Z" fill="rgba(232,160,35,0.18)"/>
+      <path d="M0,40 C150,80 350,0 500,40 C650,80 850,0 1000,40 C1150,80 1350,0 1440,40 L1440,80 L0,80 Z" fill="rgba(217,201,168,0.25)"/>
+    </svg>
+  </div>
+
+  <!-- Sequence section -->
+  <section class="sequence-section" style="padding-top:40px;">
+    <div class="seq-header"><h2 class="seq-title">Rangkaian <em>Kegiatan</em></h2></div>
+    <div class="seq-grid">
+      <div class="seq-item">
+        <span class="seq-num">01</span><span class="seq-icon">▶</span>
+        <div class="seq-name">Opening</div>
+        <div class="seq-desc">Pembukaan dan pengenalan isi vlog kepada penonton. Perkenalan singkat tentang tujuan dan rute touring yang akan dilakukan.</div>
+      </div>
+      <div class="seq-item">
+        <span class="seq-num">02</span><span class="seq-icon">◉</span>
+        <div class="seq-name">Penyorotan Jalan</div>
+        <div class="seq-desc">Berkeliling 7 titik lokasi di Kota Bontang disertai pembahasan setiap lokasi—nama jalan, suasana, dan fakta menarik yang berkaitan.</div>
+      </div>
+      <div class="seq-item">
+        <span class="seq-num">03</span><span class="seq-icon">■</span>
+        <div class="seq-name">Closing</div>
+        <div class="seq-desc">Penutup dan kesimpulan dari keseluruhan kegiatan touring. Ajakan kepada penonton untuk lebih mengenal dan mencintai Kota Bontang.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✨ QUOTE GENERATOR — Inspirasi Hari Ini -->
+  <div class="quote-section" style="padding-top:56px;">
+    <!-- Tombol trigger -->
+    <button class="quote-trigger-btn" onclick="showRandomQuote()">
+      <span>✨ &nbsp;INSPIRASI HARI INI</span>
+    </button>
+    <!-- Kotak quote — hidden awalnya, muncul saat tombol diklik -->
+    <div class="quote-box" id="quoteBox">
+      <div class="quote-mark">"</div>
+      <div class="quote-text" id="quoteText">...</div>
+      <div class="quote-source" id="quoteSource">Touring Kota Bontang · 2025</div>
+    </div>
+  </div>
+
+  <!-- 🧠 TRIVIA KUIS BONTANG -->
+  <div class="trivia-section">
+    <div class="trivia-card" id="triviaCard">
+      <!-- Konten trivia diisi oleh JS -->
+    </div>
+  </div>
+
+  <!-- Wave + Footer -->
+  <div class="wave-footer-wrap" style="margin-top:64px;">
+    <div class="wave-footer-wave">
+      <svg viewBox="0 0 1440 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="height:40px;">
+        <path d="M0,20 C240,40 480,0 720,20 C960,40 1200,0 1440,20 L1440,40 L0,40 Z" fill="#1A1208">
+          <animate attributeName="d"
+            values="M0,20 C240,40 480,0 720,20 C960,40 1200,0 1440,20 L1440,40 L0,40 Z;
+                    M0,28 C240,8 480,38 720,28 C960,8 1200,38 1440,28 L1440,40 L0,40 Z;
+                    M0,20 C240,40 480,0 720,20 C960,40 1200,0 1440,20 L1440,40 L0,40 Z"
+            dur="8s" repeatCount="indefinite"/>
+        </path>
+      </svg>
+    </div>
+    <footer class="footer-strip" style="margin-top:0;">
+      <div class="footer-left">"Mengenal kota adalah mengenal diri sendiri."</div>
+      <div class="footer-right">
+        <span class="footer-tag">Vlog Perjalanan</span>
+        <span class="footer-tag">·</span>
+        <span class="footer-tag">Kota Bontang</span>
+        <span class="footer-tag">·</span>
+        <span class="footer-tag">2025</span>
+        <!-- ▶ Footer YouTube button → vlog Rafly -->
+        <a href="https://youtu.be/v2wXWxZwU50?si=fjAq8ub1i4e22NS1" target="_blank" class="footer-badge">YouTube</a>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: TENTANG BONTANG
+══════════════════════════════════════ -->
+<div id="page-tentang" class="section-page">
+  <div class="sec-banner">
+    <img src="https://img.sanishtech.com/u/094eb9218a25f64827c583716b700849.jpg" alt="Kota Bontang">
+    <div class="sec-banner-content">
+      <h2 class="sec-banner-title">Tentang <em>Kota Bontang</em></h2>
+      <div class="sec-banner-logo"><img src="https://img.sanishtech.com/u/7f7c0a9ff1143573b23457d4f7bab8f4.png" alt="Logo Kota Bontang"></div>
+    </div>
+  </div>
+  <!-- ⏱️ READING TIME -->
+  <div class="reading-time-bar">
+    <div class="reading-time-badge">⏱ Estimasi baca: <span>~3 menit</span></div>
+    <div class="reading-time-badge" style="margin-left:auto;">📄 Halaman: <span>Tentang Bontang</span></div>
+  </div>
+  <!-- ❤️ REACTION -->
+  <div class="reaction-bar">
+    <span class="reaction-label">Halaman ini:</span>
+    <button class="reaction-btn" onclick="toggleReaction(this,'tentang','❤️')" data-page="tentang" data-emoji="❤️">
+      <span>❤️</span><span class="r-count" id="r-tentang-heart">0</span>
+    </button>
+    <button class="reaction-btn" onclick="toggleReaction(this,'tentang','👍')" data-page="tentang" data-emoji="👍">
+      <span>👍</span><span class="r-count" id="r-tentang-like">0</span>
+    </button>
+    <button class="reaction-btn" onclick="toggleReaction(this,'tentang','🔥')" data-page="tentang" data-emoji="🔥">
+      <span>🔥</span><span class="r-count" id="r-tentang-fire">0</span>
+    </button>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-prose">
+      <div class="section-eyebrow">Mengenal Kota Bontang</div>
+      <h2>Harmoni Industri, <em>Laut</em>, dan Kehidupan Modern</h2>
+      <p>Terletak di pesisir timur Kalimantan Timur dan menghadap langsung ke Selat Makassar, Kota Bontang tumbuh sebagai kota yang unik—di mana industri berskala dunia berpadu dengan kehidupan maritim dan lingkungan alam.</p>
+      <p>Awalnya dikenal sebagai perkampungan nelayan, Bontang mengalami lompatan besar sejak hadirnya industri strategis nasional. Keberadaan PT Pupuk Kalimantan Timur dan PT Badak NGL mengubah wajah kota ini menjadi salah satu pusat industri pupuk dan gas alam cair terbesar di Indonesia.</p>
+      <p>Namun Bontang bukan hanya tentang pabrik dan pelabuhan. Kota ini juga dikenal dengan julukan <strong>"Kota Taman"</strong>, karena komitmennya menjaga ruang terbuka hijau, kawasan mangrove, dan ekosistem pesisir.</p>
+      <p>Dari sisi sosial dan budaya, Bontang adalah rumah bagi masyarakat multikultural. Beragam suku seperti Kutai, Bugis, Banjar, Jawa, dan lainnya hidup berdampingan, membentuk karakter kota yang terbuka, dinamis, dan toleran.</p>
+      <p>Hari ini, Bontang terus bergerak maju sebagai kota industri modern yang berwawasan lingkungan, dengan pertumbuhan UMKM, sektor jasa, dan ekonomi kreatif yang semakin berkembang.</p>
+    </div>
+    <div class="info-aside">
+      <div class="aside-card"><div class="aside-card-label">Letak Geografis</div><div class="aside-card-value">Pesisir timur Kalimantan Timur, menghadap Selat Makassar</div></div>
+      <div class="aside-card"><div class="aside-card-label">Status</div><div class="aside-card-value">Kota Otonom — bukan bagian dari kabupaten manapun</div></div>
+      <div class="aside-card"><div class="aside-card-label">Julukan</div><div class="aside-card-value">"Kota Taman" — komitmen terhadap ruang hijau & ekosistem pesisir</div></div>
+      <div class="aside-card"><div class="aside-card-label">Industri Utama</div><div class="aside-card-value">PT Pupuk Kaltim & PT Badak NGL (pupuk & gas alam cair)</div></div>
+      <div class="aside-card"><div class="aside-card-label">Karakter Masyarakat</div><div class="aside-card-value">Multikultural: Kutai, Bugis, Banjar, Jawa, dan beragam suku lainnya</div></div>
+    </div>
+  </div>
+
+  <!-- 📤 SHARE BAR -->
+  <div class="share-bar">
+    <span class="share-label">Bagikan:</span>
+    <button class="share-btn share-wa"   onclick="sharePage('wa','Tentang Kota Bontang')">💬 WhatsApp</button>
+    <button class="share-btn share-tw"   onclick="sharePage('tw','Tentang Kota Bontang')">🐦 Twitter/X</button>
+    <button class="share-btn share-copy" onclick="sharePage('copy','Tentang Kota Bontang')">🔗 Salin Link</button>
+  </div>
+
+  <div style="position:relative;height:50px;overflow:hidden;margin-top:0;">
+    <svg viewBox="0 0 1440 50" preserveAspectRatio="none" style="width:100%;height:50px;display:block;">
+      <path fill="#1A1208" d="M0,25 C360,50 720,0 1080,25 C1260,38 1380,18 1440,25 L1440,50 L0,50 Z">
+        <animate attributeName="d" values="M0,25 C360,50 720,0 1080,25 C1260,38 1380,18 1440,25 L1440,50 L0,50 Z;M0,35 C360,10 720,45 1080,35 C1260,20 1380,42 1440,35 L1440,50 L0,50 Z;M0,25 C360,50 720,0 1080,25 C1260,38 1380,18 1440,25 L1440,50 L0,50 Z" dur="9s" repeatCount="indefinite"/>
+      </path>
+    </svg>
+  </div>
+  <footer class="footer-strip">
+    <div class="footer-left">"Kota kecil dengan peran besar."</div>
+    <div class="footer-right"><a class="back-btn" onclick="showPage('home')">← Kembali ke Beranda</a></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: PT BADAK NGL
+══════════════════════════════════════ -->
+<div id="page-sejarah" class="section-page">
+  <div class="sec-banner">
+    <img src="https://img.sanishtech.com/u/d3cad2da9e02539aec35a48c37bfa0de.jpg" alt="PT Badak NGL" style="object-position:center 60%;">
+    <div class="sec-banner-content">
+      <h2 class="sec-banner-title"><em>PT Badak NGL</em><br>Kilang LNG Kebanggaan Bontang</h2>
+      <div class="sec-banner-logo"><img src="https://img.sanishtech.com/u/7f7c0a9ff1143573b23457d4f7bab8f4.png" alt="Logo Kota Bontang"></div>
+    </div>
+  </div>
+  <!-- ⏱️ READING TIME -->
+  <div class="reading-time-bar">
+    <div class="reading-time-badge">⏱ Estimasi baca: <span>~2 menit</span></div>
+    <div class="reading-time-badge" style="margin-left:auto;">📄 Halaman: <span>PT Badak NGL</span></div>
+  </div>
+  <!-- ❤️ REACTION -->
+  <div class="reaction-bar">
+    <span class="reaction-label">Halaman ini:</span>
+    <button class="reaction-btn" onclick="toggleReaction(this,'badak','❤️')" data-page="badak" data-emoji="❤️">
+      <span>❤️</span><span class="r-count" id="r-badak-heart">0</span>
+    </button>
+    <button class="reaction-btn" onclick="toggleReaction(this,'badak','👍')" data-page="badak" data-emoji="👍">
+      <span>👍</span><span class="r-count" id="r-badak-like">0</span>
+    </button>
+    <button class="reaction-btn" onclick="toggleReaction(this,'badak','🔥')" data-page="badak" data-emoji="🔥">
+      <span>🔥</span><span class="r-count" id="r-badak-fire">0</span>
+    </button>
+  </div>
+
+  <!-- 🔵 RIPPLE BANNER -->
+  <div class="ripple-banner">
+    <div class="ripple-canvas-wrap">
+      <canvas id="ripple-canvas" width="200" height="200"></canvas>
+    </div>
+    <div class="ripple-text">
+      <h3>Denyut <em>Energi</em> Bontang</h3>
+      <p>PT Badak NGL beroperasi tanpa henti, mengolah gas bumi dari kedalaman Kalimantan Timur menjadi LNG siap ekspor. Seperti denyut jantung kota—terus berdegup, menggerakkan ekonomi dan kehidupan warga Bontang.</p>
+    </div>
+  </div>
+
+  <div class="badak-layout">
+    <div class="info-prose">
+      <div class="section-eyebrow">Tentang PT Badak NGL</div>
+      <h2>Kilang LNG <em>Terbesar</em> di Indonesia</h2>
+      <p>PT Badak NGL adalah perusahaan pengolah gas alam cair (Liquefied Natural Gas/LNG) yang berlokasi di Kota Bontang, Kalimantan Timur. Perusahaan ini merupakan salah satu kilang LNG terbesar dan terpenting di Indonesia, bahkan dikenal di tingkat internasional.</p>
+      <p>PT Badak NGL bertugas mengolah gas alam menjadi LNG—gas yang didinginkan hingga menjadi cair agar mudah disimpan dan dikirim ke berbagai negara maupun untuk kebutuhan dalam negeri.</p>
+      <p>Sejak berdiri, PT Badak NGL mendorong Bontang berkembang dari kampung nelayan menjadi kota industri strategis—membuka banyak lapangan kerja dan menjadi salah satu simbol kemajuan industri energi Indonesia.</p>
+      <div class="badak-roles">
+        <div class="role-item"><span class="role-icon">⚙️</span>Mengolah gas alam dari lapangan Kalimantan Timur menjadi LNG siap ekspor</div>
+        <div class="role-item"><span class="role-icon">💰</span>Penopang utama ekonomi Kota Bontang dan penyumbang devisa negara</div>
+        <div class="role-item"><span class="role-icon">🎓</span>Pusat transfer teknologi & tenaga kerja profesional bidang migas</div>
+        <div class="role-item"><span class="role-icon">🏗️</span>Memicu pembangunan infrastruktur, pendidikan, dan fasilitas kota</div>
+        <div class="role-item"><span class="role-icon">🌏</span>Mengangkat nama Bontang di tingkat nasional dan global</div>
+      </div>
+    </div>
+    <div>
+      <div class="badak-facts">
+        <div class="fact-card"><div class="fact-num">LNG</div><div class="fact-label">Produk utama: Gas alam cair siap ekspor</div></div>
+        <div class="fact-card"><div class="fact-num">#1</div><div class="fact-label">Salah satu kilang LNG terbesar di Indonesia</div></div>
+        <div class="fact-card"><div class="fact-num">🌏</div><div class="fact-label">Diekspor ke Jepang, Korea Selatan, dan lainnya</div></div>
+        <div class="fact-card"><div class="fact-num">⭐</div><div class="fact-label">Standar keselamatan & operasional kelas dunia</div></div>
+      </div>
+      <div style="margin-top:20px;padding:22px;background:var(--paper);border:1px solid var(--sand);">
+        <div style="font-family:'Bebas Neue',sans-serif;letter-spacing:4px;font-size:10px;color:var(--amber);margin-bottom:10px;">Dampak bagi Bontang</div>
+        <p style="font-size:14px;line-height:1.8;color:var(--warm-gray);">Kehadiran PT Badak NGL menjadi katalis transformasi Bontang—dari perkampungan nelayan kecil menjadi kota industri yang dikenal di dunia.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="position:relative;height:50px;overflow:hidden;">
+    <svg viewBox="0 0 1440 50" preserveAspectRatio="none" style="width:100%;height:50px;display:block;">
+      <path fill="#1A1208" d="M0,30 C480,55 960,5 1440,30 L1440,50 L0,50 Z">
+        <animate attributeName="d" values="M0,30 C480,55 960,5 1440,30 L1440,50 L0,50 Z;M0,18 C480,5 960,48 1440,18 L1440,50 L0,50 Z;M0,30 C480,55 960,5 1440,30 L1440,50 L0,50 Z" dur="10s" repeatCount="indefinite"/>
+      </path>
+    </svg>
+  </div>
+  <!-- 📤 SHARE BAR -->
+  <div class="share-bar">
+    <span class="share-label">Bagikan:</span>
+    <button class="share-btn share-wa"   onclick="sharePage('wa','PT Badak NGL Bontang')">💬 WhatsApp</button>
+    <button class="share-btn share-tw"   onclick="sharePage('tw','PT Badak NGL Bontang')">🐦 Twitter/X</button>
+    <button class="share-btn share-copy" onclick="sharePage('copy','PT Badak NGL Bontang')">🔗 Salin Link</button>
+  </div>
+  <footer class="footer-strip">
+    <div class="footer-left">"Simbol kemajuan industri energi Indonesia."</div>
+    <div class="footer-right"><a class="back-btn" onclick="showPage('home')">← Kembali ke Beranda</a></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: BERAS BASAH
+══════════════════════════════════════ -->
+<div id="page-beras" class="section-page">
+  <div class="sec-banner">
+    <img src="https://img.sanishtech.com/u/60208cda5ce367d100067ce328e14363.jpg" alt="Pantai Beras Basah">
+    <div class="sec-banner-content">
+      <h2 class="sec-banner-title">Pantai <em>Beras Basah</em><br>Surga Bahari Bontang</h2>
+      <div class="sec-banner-logo"><img src="https://img.sanishtech.com/u/7f7c0a9ff1143573b23457d4f7bab8f4.png" alt="Logo Kota Bontang"></div>
+    </div>
+  </div>
+  <!-- ⏱️ READING TIME -->
+  <div class="reading-time-bar">
+    <div class="reading-time-badge">⏱ Estimasi baca: <span>~2 menit</span></div>
+    <div class="reading-time-badge" style="margin-left:auto;">📄 Halaman: <span>Pantai Beras Basah</span></div>
+  </div>
+  <!-- ❤️ REACTION -->
+  <div class="reaction-bar">
+    <span class="reaction-label">Halaman ini:</span>
+    <button class="reaction-btn" onclick="toggleReaction(this,'beras','❤️')" data-page="beras" data-emoji="❤️">
+      <span>❤️</span><span class="r-count" id="r-beras-heart">0</span>
+    </button>
+    <button class="reaction-btn" onclick="toggleReaction(this,'beras','👍')" data-page="beras" data-emoji="👍">
+      <span>👍</span><span class="r-count" id="r-beras-like">0</span>
+    </button>
+    <button class="reaction-btn" onclick="toggleReaction(this,'beras','🏖️')" data-page="beras" data-emoji="🏖️">
+      <span>🏖️</span><span class="r-count" id="r-beras-beach">0</span>
+    </button>
+  </div>
+
+  <!-- 🌊 Wave quote banner -->
+  <div style="background:linear-gradient(180deg,#1A1208 0%,#1B4F72 100%);position:relative;overflow:hidden;padding:40px 80px;margin-bottom:0;">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" style="position:absolute;bottom:0;left:0;width:100%;display:block;">
+      <path fill="rgba(255,255,255,0.06)" d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,45 1440,60 L1440,120 L0,120 Z">
+        <animate attributeName="d" values="M0,60 C360,100 720,20 1080,60 C1260,80 1380,45 1440,60 L1440,120 L0,120 Z;M0,80 C360,40 720,100 1080,80 C1260,60 1380,90 1440,80 L1440,120 L0,120 Z;M0,60 C360,100 720,20 1080,60 C1260,80 1380,45 1440,60 L1440,120 L0,120 Z" dur="7s" repeatCount="indefinite"/>
+      </path>
+      <path fill="var(--paper)" d="M0,100 C480,80 960,115 1440,100 L1440,120 L0,120 Z">
+        <animate attributeName="d" values="M0,100 C480,80 960,115 1440,100 L1440,120 L0,120 Z;M0,108 C480,120 960,92 1440,108 L1440,120 L0,120 Z;M0,100 C480,80 960,115 1440,100 L1440,120 L0,120 Z" dur="6s" repeatCount="indefinite"/>
+      </path>
+    </svg>
+    <p style="font-family:'Playfair Display',serif;font-size:22px;font-style:italic;color:var(--cream);text-align:center;position:relative;z-index:1;opacity:0.85;">"Di sini, laut berbicara lebih keras dari kata-kata."</p>
+  </div>
+
+  <div class="bb-intro">
+    <div class="info-prose">
+      <div class="section-eyebrow">Destinasi Wisata Unggulan</div>
+      <h2>Pulau Kecil <em>Penuh Pesona</em></h2>
+      <p>Pantai Beras Basah adalah salah satu destinasi wisata alam andalan di Kota Bontang yang menawarkan paduan pantai pasir putih yang indah, laut jernih, dan suasana tropis yang menenangkan.</p>
+      <p>Pantai ini merupakan bagian dari <strong>Pulau Beras Basah</strong>, sebuah pulau kecil di perairan Selat Makassar. Lokasinya sekitar 30–45 menit perjalanan laut dari pusat Bontang menggunakan perahu atau speedboat.</p>
+      <p>Tips: bawa bekal sendiri dan cek kondisi cuaca sebelum berangkat.</p>
+    </div>
+    <div class="info-aside">
+      <div class="aside-card"><div class="aside-card-label">Lokasi</div><div class="aside-card-value">Pulau Beras Basah, Selat Makassar, Kota Bontang</div></div>
+      <div class="aside-card"><div class="aside-card-label">Waktu Tempuh</div><div class="aside-card-value">30–45 menit dari pusat Bontang via perahu/speedboat</div></div>
+      <div class="aside-card"><div class="aside-card-label">Ikon Wisata</div><div class="aside-card-value">Mercusuar ikonik — spot foto favorit pengunjung</div></div>
+      <div class="aside-card"><div class="aside-card-label">Fasilitas</div><div class="aside-card-value">Gazebo, toilet umum, mushola, kios makanan & minuman</div></div>
+    </div>
+  </div>
+
+  <div class="bb-attractions">
+    <div class="attr-card"><div class="attr-icon">🏖️</div><div class="attr-title">Pasir Putih</div><div class="attr-desc">Pasir putih halus membentang di sepanjang pantai—nyaman untuk bersantai dan berjalan kaki menikmati suasana pesisir tropis.</div></div>
+    <div class="attr-card"><div class="attr-icon">🤿</div><div class="attr-title">Snorkeling & Diving</div><div class="attr-desc">Air laut jernih dan ombak tenang—cocok untuk berenang, snorkeling, dan diving menikmati terumbu karang serta ikan warna-warni.</div></div>
+    <div class="attr-card"><div class="attr-icon">🗼</div><div class="attr-title">Mercusuar Ikonik</div><div class="attr-desc">Selain sebagai penanda navigasi, mercusuar ini adalah spot foto paling favorit dan menjadi simbol utama Pulau Beras Basah.</div></div>
+    <div class="attr-card"><div class="attr-icon">🌴</div><div class="attr-title">Suasana Tropis</div><div class="attr-desc">Pepohonan kelapa mengelilingi pantai, memberi suasana tropis dan teduh yang alami sepanjang hari.</div></div>
+    <div class="attr-card"><div class="attr-icon">⛺</div><div class="attr-title">Camping & Gathering</div><div class="attr-desc">Lokasi favorit camping ringan, nongkrong di gazebo, pesta lampion, hingga gathering kelompok kecil yang berkesan.</div></div>
+    <div class="attr-card"><div class="attr-icon">🎣</div><div class="attr-title">Wisata Bahari</div><div class="attr-desc">Memancing dan menikmati pemandangan laut lepas menjadi daya tarik tambahan bagi pengunjung yang menyukai alam terbuka.</div></div>
+  </div>
+
+  <div class="env-note">
+    <span class="env-note-icon">⚠️</span>
+    <span><strong>Catatan Lingkungan:</strong> Penting bagi setiap pengunjung untuk selalu menjaga kebersihan agar keindahan Beras Basah tetap terjaga untuk generasi berikutnya.</span>
+  </div>
+
+  <div style="position:relative;height:50px;overflow:hidden;margin-top:48px;">
+    <svg viewBox="0 0 1440 50" preserveAspectRatio="none" style="width:100%;height:50px;display:block;">
+      <path fill="#1A1208" d="M0,15 C288,45 576,5 864,25 C1080,40 1296,10 1440,20 L1440,50 L0,50 Z">
+        <animate attributeName="d" values="M0,15 C288,45 576,5 864,25 C1080,40 1296,10 1440,20 L1440,50 L0,50 Z;M0,30 C288,8 576,42 864,18 C1080,10 1296,38 1440,28 L1440,50 L0,50 Z;M0,15 C288,45 576,5 864,25 C1080,40 1296,10 1440,20 L1440,50 L0,50 Z" dur="8s" repeatCount="indefinite"/>
+      </path>
+    </svg>
+  </div>
+  <!-- 📤 SHARE BAR -->
+  <div class="share-bar">
+    <span class="share-label">Bagikan:</span>
+    <button class="share-btn share-wa"   onclick="sharePage('wa','Pantai Beras Basah Bontang')">💬 WhatsApp</button>
+    <button class="share-btn share-tw"   onclick="sharePage('tw','Pantai Beras Basah Bontang')">🐦 Twitter/X</button>
+    <button class="share-btn share-copy" onclick="sharePage('copy','Pantai Beras Basah Bontang')">🔗 Salin Link</button>
+  </div>
+  <footer class="footer-strip">
+    <div class="footer-left">"Jaga keindahannya untuk generasi berikutnya."</div>
+    <div class="footer-right"><a class="back-btn" onclick="showPage('home')">← Kembali ke Beranda</a></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: PETA BONTANG
+══════════════════════════════════════ -->
+<div id="page-peta" class="section-page">
+  <div class="sec-banner">
+    <img src="https://img.sanishtech.com/u/96da6b72f2f073a85c1b620a60cf335c.jpg" alt="Peta Kota Bontang">
+    <div class="sec-banner-content">
+      <h2 class="sec-banner-title">Peta & <em>Wilayah</em><br>Kota Bontang</h2>
+      <div class="sec-banner-logo"><img src="https://img.sanishtech.com/u/7f7c0a9ff1143573b23457d4f7bab8f4.png" alt="Logo Kota Bontang"></div>
+    </div>
+  </div>
+  <!-- ⏱️ READING TIME -->
+  <div class="reading-time-bar">
+    <div class="reading-time-badge">⏱ Estimasi baca: <span>~2 menit</span></div>
+    <div class="reading-time-badge" style="margin-left:auto;">📄 Halaman: <span>Peta Bontang</span></div>
+  </div>
+  <!-- ❤️ REACTION -->
+  <div class="reaction-bar">
+    <span class="reaction-label">Halaman ini:</span>
+    <button class="reaction-btn" onclick="toggleReaction(this,'peta','❤️')" data-page="peta" data-emoji="❤️">
+      <span>❤️</span><span class="r-count" id="r-peta-heart">0</span>
+    </button>
+    <button class="reaction-btn" onclick="toggleReaction(this,'peta','👍')" data-page="peta" data-emoji="👍">
+      <span>👍</span><span class="r-count" id="r-peta-like">0</span>
+    </button>
+    <button class="reaction-btn" onclick="toggleReaction(this,'peta','🗺️')" data-page="peta" data-emoji="🗺️">
+      <span>🗺️</span><span class="r-count" id="r-peta-map">0</span>
+    </button>
+  </div>
+
+  <div style="padding:64px 80px 48px;">
+    <div class="info-prose" style="max-width:700px;margin-bottom:0;">
+      <div class="section-eyebrow">Geografi Kota Bontang</div>
+      <h2>Posisi Strategis di <em>Pesisir Timur</em> Kalimantan</h2>
+      <p>Secara geografis, Kota Bontang terletak di pesisir timur Provinsi Kalimantan Timur dan langsung menghadap Selat Makassar. Posisi ini membuat Bontang memiliki wilayah daratan sekaligus perairan laut yang cukup luas.</p>
+    </div>
+  </div>
+
+  <!-- 📍 CONNECTING DOTS Canvas -->
+  <div class="connecting-dots-wrap">
+    <div class="connecting-dots-label">Jaringan Wilayah Bontang</div>
+    <canvas id="dots-canvas"></canvas>
+  </div>
+
+  <div class="peta-section" style="margin-top:48px;">
+    <div class="peta-img-wrap">
+      <img src="https://img.sanishtech.com/u/96da6b72f2f073a85c1b620a60cf335c.jpg" alt="Peta Kota Bontang">
+    </div>
+    <div>
+      <div class="kec-pills">
+        <div class="kec-pill">Bontang Utara</div>
+        <div class="kec-pill">Bontang Barat</div>
+        <div class="kec-pill">Bontang Selatan</div>
+      </div>
+      <div class="peta-info-list" style="margin-top:24px;">
+        <div class="peta-info-item"><div><div class="peta-dot"></div></div><div><div class="peta-info-title">Bontang Utara</div><div class="peta-info-desc">Kawasan industri dan permukiman utama. Pusat aktivitas ekonomi dan industri berskala besar.</div></div></div>
+        <div class="peta-info-item"><div><div class="peta-dot" style="background:var(--rust);"></div></div><div><div class="peta-info-title">Bontang Barat</div><div class="peta-info-desc">Wilayah permukiman, perkantoran, dan sebagian kawasan hijau kota.</div></div></div>
+        <div class="peta-info-item"><div><div class="peta-dot" style="background:var(--blue);"></div></div><div><div class="peta-info-title">Bontang Selatan</div><div class="peta-info-desc">Kawasan pesisir, pelabuhan, dan aktivitas maritim—termasuk akses menuju Pulau Beras Basah.</div></div></div>
+        <div class="peta-info-item"><div><div class="peta-dot" style="background:var(--warm-gray);"></div></div><div><div class="peta-info-title">Ciri Khas Wilayah</div><div class="peta-info-desc">Garis pantai panjang, kawasan industri besar, area mangrove, hutan daratan, dan pulau-pulau kecil.</div></div></div>
+        <div class="peta-info-item"><div><div class="peta-dot" style="background:var(--amber);"></div></div><div><div class="peta-info-title">Posisi Strategis</div><div class="peta-info-desc">Strategis untuk industri energi, maritim, perikanan, dan pariwisata bahari.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="position:relative;height:50px;overflow:hidden;margin-top:16px;">
+    <svg viewBox="0 0 1440 50" preserveAspectRatio="none" style="width:100%;height:50px;display:block;">
+      <path fill="#1A1208" d="M0,22 C360,48 720,4 1080,22 C1260,32 1380,14 1440,22 L1440,50 L0,50 Z">
+        <animate attributeName="d" values="M0,22 C360,48 720,4 1080,22 C1260,32 1380,14 1440,22 L1440,50 L0,50 Z;M0,32 C360,8 720,44 1080,32 C1260,18 1380,40 1440,32 L1440,50 L0,50 Z;M0,22 C360,48 720,4 1080,22 C1260,32 1380,14 1440,22 L1440,50 L0,50 Z" dur="9s" repeatCount="indefinite"/>
+      </path>
+    </svg>
+  </div>
+  <!-- 📤 SHARE BAR -->
+  <div class="share-bar">
+    <span class="share-label">Bagikan:</span>
+    <button class="share-btn share-wa"   onclick="sharePage('wa','Peta Wilayah Kota Bontang')">💬 WhatsApp</button>
+    <button class="share-btn share-tw"   onclick="sharePage('tw','Peta Wilayah Kota Bontang')">🐦 Twitter/X</button>
+    <button class="share-btn share-copy" onclick="sharePage('copy','Peta Wilayah Kota Bontang')">🔗 Salin Link</button>
+  </div>
+  <footer class="footer-strip">
+    <div class="footer-left">"Kota kecil, posisi strategis, peran global."</div>
+    <div class="footer-right"><a class="back-btn" onclick="showPage('home')">← Kembali ke Beranda</a></div>
+  </footer>
+</div>
+
+<script>
+/* ══════════════════════════════════════
+   NAVIGATION — showPage()
+   Fungsi utama untuk berpindah halaman
+══════════════════════════════════════ */
+function showPage(id) {
+  // Sembunyikan semua halaman
+  document.querySelectorAll('.section-page').forEach(p => p.classList.remove('active'));
+  // Tampilkan halaman yang dipilih
+  const t = document.getElementById('page-' + id);
+  if (t) t.classList.add('active');
+  // Scroll ke atas
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Re-init canvas animasi sesuai halaman
+  if (id === 'home')    initParticles();
+  if (id === 'sejarah') initRipple();
+  if (id === 'peta')    initDots();
+}
+
+/* ══════════════════════════════════════
+   ✨ PARTIKEL MENGAMBANG — Hero Canvas
+   55 partikel emas melayang di atas foto hero
+══════════════════════════════════════ */
+function initParticles() {
+  const canvas = document.getElementById('particle-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  // Sesuaikan ukuran canvas dengan elemen
+  function resize() {
+    canvas.width  = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const count = 55;
+  // Buat array partikel dengan posisi & kecepatan acak
+  const particles = Array.from({ length: count }, () => ({
+    x:     Math.random() * canvas.width,
+    y:     Math.random() * canvas.height,
+    r:     Math.random() * 2 + 0.5,
+    vx:    (Math.random() - 0.5) * 0.35,
+    vy:    (Math.random() - 0.5) * 0.35 - 0.1,
+    alpha: Math.random() * 0.5 + 0.1,
+    pulse: Math.random() * Math.PI * 2,
+  }));
+
+  let raf;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+      // Animasi kedip/pulse tiap partikel
+      p.pulse += 0.018;
+      const a = p.alpha * (0.6 + 0.4 * Math.sin(p.pulse));
+
+      // Efek cahaya/glowing emas
+      const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3);
+      grad.addColorStop(0, `rgba(232,160,35,${a})`);
+      grad.addColorStop(1, `rgba(201,75,42,0)`);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Titik inti partikel (terang)
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(245,237,216,${a * 0.8})`;
+      ctx.fill();
+
+      // Gerakkan partikel
+      p.x += p.vx;
+      p.y += p.vy;
+
+      // Wrap-around: keluar sisi kiri → masuk dari kanan, dst.
+      if (p.x < -10) p.x = canvas.width + 10;
+      if (p.x > canvas.width + 10) p.x = -10;
+      if (p.y < -10) p.y = canvas.height + 10;
+      if (p.y > canvas.height + 10) p.y = -10;
+    });
+
+    raf = requestAnimationFrame(draw);
+  }
+
+  // Hentikan animasi lama sebelum mulai yang baru
+  if (window._particleRAF) cancelAnimationFrame(window._particleRAF);
+  draw();
+  window._particleRAF = raf;
+}
+
+/* ══════════════════════════════════════
+   🔵 RIPPLE CANVAS — PT Badak NGL
+   Lingkaran concentric bergerak dari tengah
+══════════════════════════════════════ */
+function initRipple() {
+  const canvas = document.getElementById('ripple-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = 200, H = 200, cx = W / 2, cy = H / 2;
+  canvas.width = W; canvas.height = H;
+
+  // 5 ring dengan offset waktu berbeda
+  const rings = Array.from({ length: 5 }, (_, i) => ({
+    r: i * 18, maxR: 90, speed: 0.6 + i * 0.15, alpha: 1 - i * 0.18,
+  }));
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Background bulat gelap
+    ctx.beginPath();
+    ctx.arc(cx, cy, 95, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(26,18,8,0.95)';
+    ctx.fill();
+
+    // Gambar tiap ring ripple
+    rings.forEach(ring => {
+      ring.r += ring.speed;
+      if (ring.r > ring.maxR) ring.r = 0;
+
+      const progress = ring.r / ring.maxR;
+      const a = ring.alpha * (1 - progress) * 0.8;
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, ring.r, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(232,160,35,${a})`;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    });
+
+    // Cahaya inner glow
+    const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, 40);
+    grad.addColorStop(0, 'rgba(232,160,35,0.35)');
+    grad.addColorStop(0.5, 'rgba(201,75,42,0.15)');
+    grad.addColorStop(1, 'rgba(232,160,35,0)');
+    ctx.beginPath();
+    ctx.arc(cx, cy, 40, 0, Math.PI * 2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // Titik tengah
+    ctx.beginPath();
+    ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(232,160,35,0.9)';
+    ctx.fill();
+
+    // Garis crosshair tipis
+    ctx.strokeStyle = 'rgba(232,160,35,0.2)';
+    ctx.lineWidth = 0.5;
+    ctx.setLineDash([4, 6]);
+    ctx.beginPath(); ctx.moveTo(cx, 10); ctx.lineTo(cx, H - 10); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(10, cy); ctx.lineTo(W - 10, cy); ctx.stroke();
+    ctx.setLineDash([]);
+
+    requestAnimationFrame(draw);
+  }
+
+  if (window._rippleRAF) cancelAnimationFrame(window._rippleRAF);
+  draw();
+}
+
+/* ══════════════════════════════════════
+   📍 CONNECTING DOTS — Peta Bontang
+   Node berlabel terhubung garis bergerak
+══════════════════════════════════════ */
+function initDots() {
+  const canvas = document.getElementById('dots-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width  = canvas.offsetWidth || canvas.parentElement.offsetWidth;
+    canvas.height = 140;
+  }
+  resize();
+
+  const W = canvas.width, H = canvas.height;
+
+  // Node = wilayah/lokasi di Bontang
+  const labels = ['Bontang Utara','Bontang Barat','Bontang Selatan','Badak NGL','Beras Basah','Pelabuhan','Pusat Kota'];
+  const colors = ['#E8A023','#C94B2A','#1B4F72','#E8A023','#1B4F72','#7A6F5E','#D9C9A8'];
+
+  const nodes = labels.map((label, i) => ({
+    x:  60 + (i * (W - 120) / (labels.length - 1)),
+    y:  H / 2 + (i % 2 === 0 ? -28 : 28),
+    r:  5, label, color: colors[i],
+    pulse: Math.random() * Math.PI * 2,
+    vx: (Math.random() - 0.5) * 0.3,
+    vy: (Math.random() - 0.5) * 0.15,
+    ox: 60 + (i * (W - 120) / (labels.length - 1)),
+    oy: H / 2 + (i % 2 === 0 ? -28 : 28),
+  }));
+
+  // Pasangan koneksi antar node
+  const connections = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0],[1,3],[2,5],[0,4]];
+  let lineProgress = 0;
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    lineProgress = (lineProgress + 0.004) % 1;
+
+    // Update posisi node (mengapung halus)
+    nodes.forEach(n => {
+      n.pulse += 0.02;
+      n.x += n.vx;
+      n.y += n.vy;
+      // Kembali ke posisi asal pelan-pelan
+      n.vx += (n.ox - n.x) * 0.003;
+      n.vy += (n.oy - n.y) * 0.003;
+      n.vx *= 0.98;
+      n.vy *= 0.98;
+    });
+
+    // Gambar koneksi + animasi titik berjalan
+    connections.forEach(([ai, bi], idx) => {
+      const a = nodes[ai], b = nodes[bi];
+      const offset = (lineProgress + idx * 0.1) % 1;
+
+      // Garis redup statis
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.strokeStyle = 'rgba(217,201,168,0.12)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Titik emas berjalan di sepanjang garis
+      const tx = a.x + (b.x - a.x) * offset;
+      const ty = a.y + (b.y - a.y) * offset;
+      ctx.beginPath();
+      ctx.arc(tx, ty, 2, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(232,160,35,0.7)`;
+      ctx.fill();
+    });
+
+    // Gambar node
+    nodes.forEach(n => {
+      const pulse = 0.7 + 0.3 * Math.sin(n.pulse);
+
+      // Glow luar
+      const grad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 16);
+      grad.addColorStop(0, n.color + '55');
+      grad.addColorStop(1, 'transparent');
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, 16 * pulse, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Node utama
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.fillStyle = n.color;
+      ctx.fill();
+
+      // Label
+      ctx.font = '9px "Bebas Neue", sans-serif';
+      ctx.fillStyle = 'rgba(245,237,216,0.75)';
+      ctx.textAlign = 'center';
+      ctx.fillText(n.label, n.x, n.y + (n.oy < H / 2 ? -14 : 20));
+    });
+
+    requestAnimationFrame(draw);
+  }
+
+  if (window._dotsRAF) cancelAnimationFrame(window._dotsRAF);
+  draw();
+}
+
+/* ══════════════════════════════════════
+   ✨ QUOTE GENERATOR — Inspirasi Hari Ini
+   Array kutipan, tampil satu acak tiap klik
+══════════════════════════════════════ */
+
+// Array kutipan — bisa ditambah sesukamu
+const quotes = [
+  { text: "Mengenal kota adalah mengenal diri sendiri.", src: "Touring Kota Bontang" },
+  { text: "Jaga alam, jaga masa depan.", src: "Pesan Lingkungan" },
+  { text: "Setiap perjalanan selalu punya cerita.", src: "Rafly Adhitya" },
+  { text: "Kota kecil, mimpi besar.", src: "Kota Bontang" },
+  { text: "Bangga dengan kotamu sendiri adalah awal perubahan.", src: "Vlog Touring 2025" },
+  { text: "Laut bukan batas — laut adalah jalan.", src: "Bontang Pesisir" },
+  { text: "Industri dan alam bisa berjalan beriringan.", src: "PT Badak NGL" },
+  { text: "Di setiap jalan ada cerita yang menunggu untuk ditemukan.", src: "Touring Journal" },
+  { text: "Generasi yang baik dimulai dari mengenal tempatnya berpijak.", src: "Pendidikan Karakter" },
+];
+
+let lastQuoteIndex = -1; // Simpan index terakhir agar tidak muncul kutipan yang sama berturut-turut
+
+function showRandomQuote() {
+  const box = document.getElementById('quoteBox');
+  const textEl = document.getElementById('quoteText');
+  const srcEl  = document.getElementById('quoteSource');
+
+  // Pilih kutipan acak (berbeda dari yang terakhir)
+  let idx;
+  do { idx = Math.floor(Math.random() * quotes.length); }
+  while (idx === lastQuoteIndex && quotes.length > 1);
+  lastQuoteIndex = idx;
+
+  const q = quotes[idx];
+
+  // Reset animasi dengan cara remove + re-add class
+  box.classList.remove('show');
+  void box.offsetWidth; // trigger reflow agar animasi ulang
+
+  textEl.textContent = q.text;
+  srcEl.textContent  = q.src;
+
+  box.classList.add('show');
+}
+
+/* ══════════════════════════════════════
+   🎯 MODE FOKUS — Toggle
+   Tambah/hapus class 'focus-mode' di body
+══════════════════════════════════════ */
+let focusActive = false;
+
+function toggleFocusMode() {
+  focusActive = !focusActive;
+
+  // Toggle class pada body
+  document.body.classList.toggle('focus-mode', focusActive);
+
+  // Update teks + icon tombol navbar
+  const btn  = document.getElementById('focusBtn');
+  const icon = document.getElementById('focusIcon');
+  const text = document.getElementById('focusText');
+
+  if (focusActive) {
+    icon.textContent = '✅';
+    text.textContent = 'KELUAR';
+    btn.title = 'Klik untuk keluar dari Mode Fokus';
+  } else {
+    icon.textContent = '🔍';
+    text.textContent = 'FOKUS';
+    btn.title = 'Aktifkan Mode Fokus Baca';
+  }
+}
+
+/* ══════════════════════════════════════
+   🤖 RAXZIE AI — Chat Interface
+   Menggunakan aimlapi.com sebagai backend AI
+══════════════════════════════════════ */
+
+/* ══════════════════════════════════════
+   🤖 RAXZIE AI — Sistem Keyword (Tanpa API)
+   Menjawab berdasarkan database pengetahuan
+   lokal tentang Kota Bontang
+══════════════════════════════════════ */
+
+let raxzieOpen = false;
+let raxzieChatHistory = []; // simpan riwayat untuk konteks percakapan
+
+/* ─── DATABASE PENGETAHUAN BONTANG ─── */
+const RAXZIE_KB = [
+  // ── SEJARAH ──
+  {
+    keys: ['sejarah','asal usul','asal-usul','berdiri','didirikan','dulu','dahulu','tempo dulu','awal mula','kapan'],
+    topic: 'Sejarah Kota Bontang',
+    answer: `📜 **Sejarah Kota Bontang**
+
+Bontang awalnya adalah perkampungan nelayan kecil di pesisir timur Kalimantan Timur. Nama "Bontang" sendiri berasal dari bahasa lokal yang berarti "tempat berlabuh".
+
+Perkembangan pesat terjadi sejak tahun **1970-an**, saat ditemukan cadangan gas alam besar di wilayah ini. Hal ini mendorong berdirinya **PT Badak NGL (1974)** dan **PT Pupuk Kalimantan Timur (1977)** yang mengubah Bontang dari kampung nelayan menjadi kota industri strategis.
+
+Bontang resmi menjadi **Kota Otonom** pada **12 Oktober 1999** berdasarkan UU No. 47 Tahun 1999, lepas dari Kabupaten Kutai. Kini Bontang menjadi salah satu kota terpenting di Kalimantan Timur. 🌆`
+  },
+
+  // ── GEOGRAFI ──
+  {
+    keys: ['letak','geografis','lokasi','posisi','koordinat','dimana','di mana','kalimantan','provinsi','selat makassar','pesisir'],
+    topic: 'Geografi Kota Bontang',
+    answer: `🗺️ **Letak Geografis Kota Bontang**
+
+Kota Bontang terletak di **pesisir timur Provinsi Kalimantan Timur**, langsung menghadap **Selat Makassar**.
+
+📍 Koordinat: sekitar 0°07'—0°12' LU dan 117°22'—117°35' BT
+📐 Luas wilayah: ±497 km² (daratan + perairan)
+🏙️ Status: **Kota Otonom** — tidak tergabung dalam kabupaten manapun
+
+Bontang berbatasan dengan:
+- **Utara & Barat**: Kabupaten Kutai Timur
+- **Selatan**: Kabupaten Kutai Kartanegara
+- **Timur**: Selat Makassar
+
+Wilayahnya terbagi 3 kecamatan: **Bontang Utara, Bontang Barat, Bontang Selatan** 🧭`
+  },
+
+  // ── PT BADAK NGL ──
+  {
+    keys: ['badak','badak ngl','lng','gas','kilang','gas alam','cair','liquefied','ekspor','energi','industri gas'],
+    topic: 'PT Badak NGL',
+    answer: `🏭 **PT Badak NGL — Kilang LNG Kebanggaan Bontang**
+
+PT Badak NGL (**Natural Gas Liquefaction**) berdiri sejak **1974** dan merupakan salah satu kilang LNG terbesar di Indonesia bahkan dunia!
+
+⚙️ **Fungsi utama:**
+Mengolah gas alam mentah dari lapangan Kalimantan Timur menjadi **LNG (Gas Alam Cair)** yang didinginkan hingga -162°C agar mudah disimpan & dikirim.
+
+🌏 **Ekspor ke:** Jepang, Korea Selatan, Taiwan, dan beberapa negara lainnya.
+
+💡 **Dampak bagi Bontang:**
+- Mendorong pertumbuhan ekonomi & lapangan kerja
+- Membangun infrastruktur kota
+- Menjadi simbol kemajuan industri energi Indonesia
+
+PT Badak NGL ibarat "jantung" Kota Bontang — denyutnya menghidupkan seluruh kota! 💛`
+  },
+
+  // ── PUPUK KALTIM ──
+  {
+    keys: ['pupuk','pkt','pupuk kaltim','kalimantan timur','urea','amonia','pertanian'],
+    topic: 'PT Pupuk Kalimantan Timur',
+    answer: `🌾 **PT Pupuk Kalimantan Timur (PKT)**
+
+PKT berdiri tahun **1977** dan merupakan produsen pupuk urea & amonia terbesar di Asia! Berlokasi di Bontang, PKT memanfaatkan gas alam lokal sebagai bahan baku utama.
+
+🏆 Produk unggulan: **Pupuk Urea & NPK** untuk kebutuhan pertanian nasional dan ekspor
+🌍 Ekspor ke lebih dari 50 negara di Asia, Afrika, dan Eropa
+👷 Mempekerjakan ribuan tenaga kerja lokal & nasional
+
+Bersama PT Badak NGL, PKT menjadikan Bontang sebagai **pusat industri energi & pertanian Indonesia**. 🇮🇩`
+  },
+
+  // ── BERAS BASAH ──
+  {
+    keys: ['beras basah','pantai','pulau','wisata','liburan','rekreasi','snorkeling','diving','mercusuar','pasir putih','laut','bahari'],
+    topic: 'Pantai Beras Basah',
+    answer: `🏖️ **Pantai Beras Basah — Surga Bahari Bontang**
+
+Pantai Beras Basah adalah **destinasi wisata andalan** Kota Bontang! Terletak di Pulau Beras Basah di perairan Selat Makassar.
+
+🚤 **Cara ke sana:** 30–45 menit dari pusat Bontang naik perahu/speedboat dari dermaga.
+
+✨ **Daya tarik:**
+- 🏖️ Pasir putih halus yang bersih
+- 🤿 Snorkeling & diving — terumbu karang cantik!
+- 🗼 Mercusuar ikonik — spot foto paling hits!
+- 🌴 Suasana tropis yang teduh dan nyaman
+- ⛺ Bisa camping & gathering
+
+🏠 **Fasilitas:** Gazebo, toilet umum, mushola, kios makanan
+
+⚠️ Tips: Bawa bekal sendiri & cek cuaca dulu ya! Jaga kebersihan pantai untuk generasi berikutnya 🌿`
+  },
+
+  // ── KECAMATAN ──
+  {
+    keys: ['kecamatan','wilayah','utara','barat','selatan','bontang utara','bontang barat','bontang selatan','pembagian'],
+    topic: 'Wilayah & Kecamatan Bontang',
+    answer: `🗺️ **Pembagian Wilayah Kota Bontang**
+
+Kota Bontang terbagi menjadi **3 Kecamatan:**
+
+🔵 **Bontang Utara**
+Pusat kawasan industri (PT Badak NGL & PT PKT), permukiman, dan aktivitas ekonomi utama.
+
+🔴 **Bontang Barat**
+Kawasan permukiman padat, perkantoran pemerintah, pusat pendidikan, dan area hijau kota.
+
+🔷 **Bontang Selatan**
+Kawasan pesisir, pelabuhan, aktivitas nelayan, dan pintu gerbang menuju Pulau Beras Basah.
+
+Total: **3 kecamatan**, **15 kelurahan**, ±170.000 jiwa penduduk 👥`
+  },
+
+  // ── KOTA TAMAN ──
+  {
+    keys: ['kota taman','julukan','taman','hijau','mangrove','lingkungan','alam','konservasi','ekosistem'],
+    topic: 'Julukan "Kota Taman"',
+    answer: `🌿 **Bontang: "Kota Taman"**
+
+Bontang mendapat julukan **"Kota Taman"** karena komitmennya luar biasa dalam menjaga:
+
+🌳 **Ruang Terbuka Hijau (RTH)** — merata di seluruh kota
+🦀 **Kawasan Mangrove** — hutan mangrove yang terjaga di sepanjang pesisir
+🐦 **Ekosistem Pesisir** — kawasan konservasi laut dan darat
+🏞️ **Taman Kota** — taman-taman bersih dan terawat di berbagai sudut
+
+Uniknya, meski Bontang adalah kota industri besar, pembangunan selalu **berjalan berdampingan dengan kelestarian alam**. Ini yang membuat Bontang berbeda dari kota industri lainnya! 🌱`
+  },
+
+  // ── RUTE TOURING ──
+  {
+    keys: ['rute','jalan','habibon','kuala','malioboro','ahmad yani','tanjung laut','berbas','pisangan','touring','keliling','perjalanan'],
+    topic: 'Rute Touring Bontang',
+    answer: `🛣️ **Rute Touring Kota Bontang (Rafly Adhitya)**
+
+Dalam vlog ini, kami menjelajahi **7 titik** ikonik Kota Bontang:
+
+1️⃣ **Jalan Habibon** — Salah satu jalan utama kota, ramai aktivitas warga
+2️⃣ **Bontang Kuala** — Kampung nelayan di atas air, pemukiman unik khas Bontang
+3️⃣ **Kawasan Malioboro** — Area perbelanjaan yang suasananya mirip Malioboro Jogja!
+4️⃣ **Jalan Ahmad Yani** — Jalan protokol utama kota, penuh dengan pertokoan
+5️⃣ **Tanjung Laut** — Kawasan pesisir dengan pemandangan laut yang indah
+6️⃣ **Berbas** — Area permukiman yang berkembang pesat
+7️⃣ **Pisangan** — Kawasan yang kaya akan sejarah lokal Bontang
+
+Touring ini dibuat sebagai tugas informatika kelas IX E! 🎬`
+  },
+
+  // ── MASYARAKAT & BUDAYA ──
+  {
+    keys: ['suku','budaya','masyarakat','penduduk','kutai','bugis','banjar','jawa','multikultural','toleran','adat','tradisi'],
+    topic: 'Masyarakat & Budaya Bontang',
+    answer: `🤝 **Masyarakat Multikultural Kota Bontang**
+
+Bontang adalah miniatur Indonesia! Penduduknya berasal dari berbagai suku:
+
+👑 **Kutai** — Suku asli Kalimantan Timur
+⛵ **Bugis** — Komunitas besar dari Sulawesi Selatan
+🌊 **Banjar** — Dari Kalimantan Selatan
+☕ **Jawa** — Komunitas pekerja industri terbesar
+Dan masih banyak lagi: Toraja, Batak, Flores, Ambon, dll.
+
+✨ **Keunikannya:**
+Meski beragam, masyarakat Bontang hidup **rukun, toleran, dan dinamis**. Ini membuat Bontang menjadi kota yang nyaman dan ramah bagi siapa saja.
+
+Keberagaman ini juga tercermin dalam kuliner, seni, dan tradisi lokal yang kaya! 🎊`
+  },
+
+  // ── EKONOMI ──
+  {
+    keys: ['ekonomi','industri','umkm','bisnis','kerja','lapangan kerja','devisa','pendapatan','kaya','makmur'],
+    topic: 'Ekonomi Kota Bontang',
+    answer: `💰 **Ekonomi Kota Bontang**
+
+Bontang punya ekonomi yang kuat berkat dua pilar industri raksasa:
+
+🏭 **PT Badak NGL** — Ekspor LNG, penyumbang devisa negara terbesar
+🌾 **PT Pupuk Kaltim** — Produsen pupuk terbesar Asia, ekspor ke 50+ negara
+
+Selain industri besar, Bontang juga terus berkembang di sektor:
+- 🛒 **UMKM & Perdagangan** — terus bertumbuh pesat
+- 🎣 **Perikanan & Kelautan** — hasil laut berkualitas tinggi
+- 🎨 **Ekonomi Kreatif** — generasi muda mulai aktif
+- 🏨 **Pariwisata** — Beras Basah & wisata bahari
+
+Bontang terbukti bahwa kota kecil bisa punya peran ekonomi yang sangat besar! 💪`
+  },
+
+  // ── VLOG ──
+  {
+    keys: ['vlog','video','youtube','rafly','adhitya','tugas','informatika','ix e','kelas','sekolah','teks','pra-vlog'],
+    topic: 'Tentang Vlog Ini',
+    answer: `🎬 **Vlog Touring Kota Bontang**
+
+Website ini dibuat sebagai **teks pra-vlog** untuk tugas mata pelajaran Informatika!
+
+👤 **Pembuat:** Rafly Adhitya
+🏫 **Kelas:** IX E
+📺 **Platform:** YouTube
+⏱️ **Durasi video:** ±2 menit
+🎯 **Tujuan:** Memperkenalkan, mengedukasi, dan menginspirasi teman-teman untuk mengenal Kota Bontang lebih dalam.
+
+📹 **Alat produksi:** Kamera + Tripod untuk stabilitas gambar
+
+▶️ Kamu bisa tonton vlog-nya langsung di YouTube ya! Klik tombol **"Tonton"** di navbar! 🔴`
+  },
+
+  // ── GREETING ──
+  {
+    keys: ['halo','hai','hello','hi','hey','apa kabar','selamat','assalamualaikum','hei','yo','heyyy'],
+    topic: 'Salam',
+    answer: `Halo! 👋 Aku **Raxzie AI**, asisten pintar website Touring Kota Bontang!
+
+Aku bisa bantu kamu cari tahu soal:
+- 📜 Sejarah Kota Bontang
+- 🏭 PT Badak NGL & PT Pupuk Kaltim
+- 🏖️ Pantai Beras Basah
+- 🗺️ Rute & wilayah Bontang
+- 🎬 Info vlog Rafly Adhitya
+- Dan banyak lagi!
+
+Mau tanya apa dulu? 😊`
+  },
+
+  // ── TERIMA KASIH ──
+  {
+    keys: ['terima kasih','makasih','thanks','thank you','thx','tq','mantap','keren','bagus','oke','ok sip'],
+    topic: 'Respons positif',
+    answer: `Sama-sama! 😄 Senang bisa membantu kamu mengenal **Kota Bontang** lebih dalam.
+
+Kalau masih ada yang mau ditanya soal Bontang, jangan ragu ya! Aku siap bantu 24/7 🤖✨
+
+Jangan lupa tonton juga vlog-nya di YouTube! 🎬🔴`
+  },
+];
+
+/* ─── FUNGSI UTAMA AI ─── */
+
+// Cari jawaban berdasarkan keyword matching
+function raxzieGetAnswer(userMsg) {
+  const msg   = userMsg.toLowerCase()
+    .replace(/[?!.,]/g, '') // hapus tanda baca
+    .trim();
+
+  // Hitung skor tiap topik berdasarkan keyword match
+  let best = null, bestScore = 0;
+
+  for (const item of RAXZIE_KB) {
+    let score = 0;
+    for (const kw of item.keys) {
+      if (msg.includes(kw)) {
+        // Kata kunci lebih panjang = skor lebih tinggi (lebih spesifik)
+        score += kw.length + 1;
+      }
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      best = item;
+    }
+  }
+
+  // Kalau ada match (skor > 0), kembalikan jawaban
+  if (best && bestScore > 0) return best;
+
+  // Fallback: tidak ditemukan
+  return {
+    topic: 'Tidak ditemukan',
+    answer: `Hmm, aku kurang paham maksudmu 🤔
+
+Coba tanyakan dengan kata kunci yang lebih spesifik, misalnya:
+- *"Sejarah Bontang"*
+- *"PT Badak NGL itu apa?"*
+- *"Cara ke Beras Basah"*
+- *"Rute touring Bontang"*
+- *"Kecamatan di Bontang"*
+
+Atau klik salah satu tombol di bawah untuk pertanyaan populer! 👇`
+  };
+}
+
+// Toggle buka/tutup panel Raxzie
+function toggleRaxzie() {
+  raxzieOpen = !raxzieOpen;
+  const overlay = document.getElementById('raxzieOverlay');
+  overlay.classList.toggle('open', raxzieOpen);
+  if (raxzieOpen) setTimeout(() => document.getElementById('raxzieInput')?.focus(), 100);
+}
+
+function closeRaxzieIfOverlay(e) {
+  if (e.target.id === 'raxzieOverlay') toggleRaxzie();
+}
+
+// Kirim pesan (sekarang sync, tidak perlu async)
+function raxzieSend() {
+  const input = document.getElementById('raxzieInput');
+  const msg   = input.value.trim();
+  if (!msg) return;
+
+  input.value = '';
+  input.style.height = '42px';
+
+  // Tampilkan pesan user
+  appendRaxzieMsg('user', msg);
+
+  // Tampilkan typing indicator sebentar (efek UX)
+  setTyping(true);
+
+  setTimeout(() => {
+    setTyping(false);
+    const result = raxzieGetAnswer(msg);
+    appendRaxzieMsg('ai', result.answer);
+  }, 600 + Math.random() * 400); // delay 0.6–1 detik biar terasa natural
+}
+
+function raxzieQuickSend(text) {
+  document.getElementById('raxzieInput').value = text;
+  raxzieSend();
+}
+
+function raxzieKeyDown(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); raxzieSend(); }
+}
+
+function autoResizeTextarea(el) {
+  el.style.height = '42px';
+  el.style.height = Math.min(el.scrollHeight, 90) + 'px';
+}
+
+function appendRaxzieMsg(role, text) {
+  const container = document.getElementById('raxzieMessages');
+  const msg    = document.createElement('div');
+  msg.className = `raxzie-msg ${role}`;
+
+  const avatar = document.createElement('div');
+  avatar.className = 'raxzie-msg-avatar';
+  avatar.textContent = role === 'ai' ? '🤖' : '👤';
+
+  const bubble = document.createElement('div');
+  bubble.className = 'raxzie-msg-bubble';
+  bubble.innerHTML = text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+    .replace(/\n/g, '<br>');
+
+  msg.appendChild(avatar);
+  msg.appendChild(bubble);
+  container.appendChild(msg);
+  container.scrollTop = container.scrollHeight;
+}
+
+function setTyping(visible) {
+  document.getElementById('raxzieTyping').classList.toggle('visible', visible);
+  document.getElementById('raxzieMessages').scrollTop = 99999;
+}
+
+// Error handler tidak diperlukan lagi tapi tetap ada untuk aman
+function showRaxzieError(msg) {
+  const el = document.getElementById('raxzieError');
+  if (el) { el.querySelector('#raxzieErrorMsg').textContent = msg; el.classList.add('visible'); setTimeout(() => el.classList.remove('visible'), 6000); }
+}
+
+/* ══════════════════════════════════════
+   🔎 AI SEARCH ENGINE — Tanpa API, murni JS
+   Mencari teks dari DOM tiap halaman,
+   lalu menampilkan hasil dengan skor relevansi
+══════════════════════════════════════ */
+
+// Daftar halaman yang bisa dicari
+const AI_PAGES = [
+  { id: "home",    name: "Beranda",       el: () => document.getElementById("page-home") },
+  { id: "tentang", name: "Tentang",       el: () => document.getElementById("page-tentang") },
+  { id: "sejarah", name: "PT Badak NGL",  el: () => document.getElementById("page-sejarah") },
+  { id: "beras",   name: "Beras Basah",   el: () => document.getElementById("page-beras") },
+  { id: "peta",    name: "Peta Bontang",  el: () => document.getElementById("page-peta") },
+];
+
+// Toggle buka/tutup panel AI Search
+function toggleAISearch(force) {
+  const panel = document.getElementById("aiSearchPanel");
+  const input = document.getElementById("aiSearchInput");
+  const open  = typeof force === "boolean" ? force : !panel.classList.contains("open");
+
+  panel.classList.toggle("open", open);
+  panel.setAttribute("aria-hidden", String(!open));
+
+  if (open) {
+    // Fokus ke input saat dibuka
+    setTimeout(() => input.focus(), 30);
+    aiSearchRun(input.value || "");
+  }
+}
+
+// Tutup panel kalau klik di luar area search
+document.addEventListener("click", (e) => {
+  const panel = document.getElementById("aiSearchPanel");
+  const wrap  = document.querySelector(".ai-search");
+  if (!panel || !wrap) return;
+  if (panel.classList.contains("open") && !wrap.contains(e.target)) {
+    toggleAISearch(false);
+  }
+});
+
+// Hitung skor relevansi (fuzzy scoring sederhana agar terasa "cerdas")
+function aiScore(text, query) {
+  const t = text.toLowerCase();
+  const q = query.toLowerCase().trim();
+
+  if (!q) return 0;
+
+  // Skor tertinggi: exact phrase match
+  if (t.includes(q)) return 100;
+
+  // Skor menengah: semua kata query ditemukan
+  const parts = q.split(/\s+/).filter(Boolean);
+  let hit = 0;
+  for (const p of parts) if (t.includes(p)) hit++;
+  if (hit === parts.length && parts.length > 0) return 70 + hit;
+
+  // Skor rendah: urutan karakter cocok sebagian (fuzzy)
+  let ti = 0, qi = 0;
+  while (ti < t.length && qi < q.length) {
+    if (t[ti] === q[qi]) qi++;
+    ti++;
+  }
+  return Math.floor((qi / q.length) * 45); // maks 45
+}
+
+// Buat potongan teks (snippet) di sekitar kata yang dicari
+function aiMakeSnippet(text, query, maxLen = 115) {
+  const q = query.trim();
+  if (!q) return text.slice(0, maxLen) + (text.length > maxLen ? "…" : "");
+
+  const lower = text.toLowerCase();
+  const idx   = lower.indexOf(q.toLowerCase());
+  const start = idx > 20 ? idx - 20 : 0;
+  const slice = text.slice(start, start + maxLen);
+
+  return slice + (text.length > start + maxLen ? "…" : "");
+}
+
+// Highlight kata query dengan <span class="ai-mark">
+function aiHighlight(safeText, query) {
+  const q = query.trim();
+  if (!q) return safeText;
+
+  const parts = q.split(/\s+/).filter(Boolean).slice(0, 5);
+  let out = safeText;
+  for (const p of parts) {
+    const re = new RegExp(`(${p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "ig");
+    out = out.replace(re, `<span class="ai-mark">$1</span>`);
+  }
+  return out;
+}
+
+// Escape karakter HTML agar aman di innerHTML
+function escapeHTML(s) {
+  return s.replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
+}
+
+// Fungsi utama: jalankan pencarian
+function aiSearchRun(value) {
+  const q    = (value || "").trim();
+  const hint = document.getElementById("aiSearchHint");
+  const box  = document.getElementById("aiSearchResults");
+
+  // Terlalu pendek
+  if (q.length < 2) {
+    hint.textContent = "Ketik minimal 2 huruf untuk mencari.";
+    box.innerHTML = "";
+    return;
+  }
+
+  // Ambil teks dari DOM tiap halaman, hitung skor
+  const results = AI_PAGES.map(p => {
+    const el  = p.el();
+    const raw = el ? el.innerText.replace(/\s+/g, " ").trim() : "";
+    return { ...p, score: aiScore(raw, q), snippet: aiMakeSnippet(raw, q) };
+  })
+  .filter(r => r.score > 15)       // buang yang tidak relevan
+  .sort((a, b) => b.score - a.score) // urutkan terbaik di atas
+  .slice(0, 6);                      // maks 6 hasil
+
+  if (results.length === 0) {
+    hint.textContent = `Tidak ditemukan hasil untuk "${q}". Coba kata lain.`;
+    box.innerHTML = "";
+    return;
+  }
+
+  hint.textContent = `${results.length} hasil untuk "${q}" — klik untuk buka halaman`;
+
+  box.innerHTML = results.map(r => {
+    const snip = aiHighlight(escapeHTML(r.snippet), q);
+    return `
+      <div class="ai-search-item" onclick="aiOpenResult('${r.id}','${escapeHTML(q)}')">
+        <div class="ai-search-topline">
+          <div class="ai-search-page">${r.name}</div>
+          <div class="ai-search-score">Relevansi ${r.score}</div>
+        </div>
+        <div class="ai-search-snippet">${snip}</div>
+      </div>`;
+  }).join("");
+}
+
+// Buka halaman hasil pencarian + flash highlight area teks
+function aiOpenResult(pageId, query) {
+  showPage(pageId);           // pindah ke halaman
+  toggleAISearch(false);      // tutup panel
+
+  // Setelah halaman tampil, highlight area yang paling relevan
+  setTimeout(() => aiFlashFind(query), 180);
+}
+
+// Cari & sorot area teks paling relevan di halaman aktif
+function aiFlashFind(query) {
+  const q = (query || "").trim().toLowerCase();
+  if (q.length < 2) return;
+
+  const active  = document.querySelector(".section-page.active");
+  if (!active) return;
+
+  // Pilih area konten utama
+  const targets = active.querySelectorAll(
+    ".info-prose, .main, .badak-layout, .bb-intro, .peta-section, .sequence-section"
+  );
+
+  let best = null, bestScore = 0;
+  targets.forEach(t => {
+    const s = aiScore(t.innerText || "", q);
+    if (s > bestScore) { bestScore = s; best = t; }
+  });
+
+  if (best) {
+    // Scroll ke area tersebut
+    best.scrollIntoView({ behavior: "smooth", block: "start" });
+    // Animasi outline kilat (flash)
+    best.animate(
+      [
+        { outline: "0px solid rgba(232,160,35,0.0)" },
+        { outline: "3px solid rgba(232,160,35,0.6)" },
+        { outline: "0px solid rgba(232,160,35,0.0)" },
+      ],
+      { duration: 900, easing: "ease-in-out" }
+    );
+  }
+}
+
+// Keyboard: Enter = buka hasil pertama, Escape = tutup panel
+function aiSearchKey(e) {
+  if (e.key === "Escape") toggleAISearch(false);
+  if (e.key === "Enter") {
+    const first = document.querySelector("#aiSearchResults .ai-search-item");
+    if (first) first.click();
+  }
+}
+
+/* ══════════════════════════════════════
+   🖱️ CUSTOM CURSOR
+   Dot kecil + ring mengikuti pointer mouse
+══════════════════════════════════════ */
+(function initCursor() {
+  const dot  = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    // Dot mengikuti langsung (tanpa delay)
+    dot.style.left  = mx + 'px';
+    dot.style.top   = my + 'px';
+    // Ring sedikit lag (via CSS transition)
+    ring.style.left = mx + 'px';
+    ring.style.top  = my + 'px';
+  });
+
+  // Efek hover saat di atas elemen interaktif
+  document.addEventListener('mouseover', e => {
+    if (e.target.matches('a,button,[onclick],input,textarea,.route-item,.seq-item,.attr-card,.content-card,.fact-card,.trivia-opt,.reaction-btn,.qnav-btn')) {
+      document.body.classList.add('cursor-hover');
+    }
+  });
+
+  document.addEventListener('mouseout', e => {
+    if (e.target.matches('a,button,[onclick],input,textarea,.route-item,.seq-item,.attr-card,.content-card,.fact-card,.trivia-opt,.reaction-btn,.qnav-btn')) {
+      document.body.classList.remove('cursor-hover');
+    }
+  });
+
+  // Efek klik
+  document.addEventListener('mousedown', () => document.body.classList.add('cursor-click'));
+  document.addEventListener('mouseup',   () => document.body.classList.remove('cursor-click'));
+
+  // Sembunyikan kursor asli saat masuk halaman
+  document.addEventListener('mouseleave', () => { dot.style.opacity='0'; ring.style.opacity='0'; });
+  document.addEventListener('mouseenter', () => { dot.style.opacity='1'; ring.style.opacity='1'; });
+})();
+
+/* ══════════════════════════════════════
+   📊 SCROLL PROGRESS BAR
+   Bar tipis emas di bawah navbar yang
+   menunjukkan seberapa jauh sudah scroll
+══════════════════════════════════════ */
+(function initScrollProgress() {
+  const bar = document.getElementById('scroll-progress');
+
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const total    = document.documentElement.scrollHeight - window.innerHeight;
+    const pct      = total > 0 ? (scrolled / total) * 100 : 0;
+    bar.style.width = pct + '%';
+
+    // Tampilkan back-to-top kalau sudah scroll > 300px
+    const btn = document.getElementById('back-to-top');
+    btn.classList.toggle('visible', scrolled > 300);
+  }, { passive: true });
+})();
+
+/* ══════════════════════════════════════
+   🔔 TOAST NOTIFICATION
+   Notifikasi kecil muncul sebentar
+   lalu menghilang otomatis
+══════════════════════════════════════ */
+function showToast(msg, icon = '📍', duration = 2800) {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.innerHTML = `<span>${icon}</span><span>${msg}</span>`;
+  container.appendChild(toast);
+
+  // Hapus toast setelah durasi habis
+  setTimeout(() => {
+    toast.classList.add('out');
+    toast.addEventListener('animationend', () => toast.remove(), { once: true });
+  }, duration);
+}
+
+/* ══════════════════════════════════════
+   🔢 VISITOR COUNTER
+   Simpan & tambah counter di localStorage
+══════════════════════════════════════ */
+(function initVisitorCounter() {
+  const key = 'bontang_visit_count';
+  let count = parseInt(localStorage.getItem(key) || '0', 10);
+  count += 1;
+  localStorage.setItem(key, count);
+
+  // Tampilkan dengan animasi angka naik pelan
+  const el = document.getElementById('visitorNum');
+  if (!el) return;
+
+  let displayed = Math.max(0, count - 8);
+  const target  = count;
+  const step = () => {
+    if (displayed < target) {
+      displayed++;
+      el.textContent = displayed.toLocaleString('id-ID');
+      setTimeout(step, 60);
+    } else {
+      el.textContent = target.toLocaleString('id-ID');
+    }
+  };
+  step();
+})();
+
+/* ══════════════════════════════════════
+   ❤️ LIKE / REACTION BUTTON
+   Toggle reaction per halaman, simpan
+   count di localStorage
+══════════════════════════════════════ */
+const EMOJI_KEY_MAP = { '❤️': 'heart', '👍': 'like', '🔥': 'fire', '🏖️': 'beach', '🗺️': 'map' };
+
+// Muat semua count dari localStorage saat load
+function loadReactions() {
+  ['tentang','badak','beras','peta'].forEach(page => {
+    ['❤️','👍','🔥','🏖️','🗺️'].forEach(emoji => {
+      const key   = EMOJI_KEY_MAP[emoji];
+      const elId  = `r-${page}-${key}`;
+      const el    = document.getElementById(elId);
+      if (!el) return;
+
+      const stored = parseInt(localStorage.getItem(`react_${page}_${key}`) || '0', 10);
+      el.textContent = stored;
+
+      // Tandai tombol kalau user sudah pernah react
+      const reacted = localStorage.getItem(`react_${page}_${key}_me`) === '1';
+      if (reacted) {
+        const btn = el.closest('.reaction-btn');
+        if (btn) btn.classList.add('reacted');
+      }
+    });
+  });
+}
+
+function toggleReaction(btn, page, emoji) {
+  const key    = EMOJI_KEY_MAP[emoji];
+  const elId   = `r-${page}-${key}`;
+  const el     = document.getElementById(elId);
+  const meKey  = `react_${page}_${key}_me`;
+  const cntKey = `react_${page}_${key}`;
+
+  const alreadyReacted = btn.classList.contains('reacted');
+  let count = parseInt(localStorage.getItem(cntKey) || '0', 10);
+
+  if (alreadyReacted) {
+    // Batalkan reaction
+    count = Math.max(0, count - 1);
+    btn.classList.remove('reacted');
+    localStorage.setItem(meKey, '0');
+    showToast(`Reaction ${emoji} dibatalkan`, emoji, 1800);
+  } else {
+    // Tambah reaction
+    count += 1;
+    btn.classList.add('reacted');
+    localStorage.setItem(meKey, '1');
+    showToast(`Terima kasih! ${emoji}`, emoji, 1800);
+  }
+
+  localStorage.setItem(cntKey, count);
+  if (el) el.textContent = count;
+
+  // Animasi pop
+  btn.classList.remove('pop');
+  void btn.offsetWidth;
+  btn.classList.add('pop');
+}
+
+/* ══════════════════════════════════════
+   🧠 TRIVIA KUIS BONTANG
+   5 soal pilihan ganda, ada skor akhir
+══════════════════════════════════════ */
+const TRIVIA_Q = [
+  {
+    q: "Apa julukan resmi Kota Bontang?",
+    opts: ["Kota Minyak", "Kota Taman", "Kota Seribu Sungai", "Kota Industri"],
+    ans: 1,
+    exp: "Bontang dikenal sebagai 'Kota Taman' karena komitmennya menjaga ruang hijau dan ekosistem pesisir. 🌿"
+  },
+  {
+    q: "PT Badak NGL di Bontang memproduksi apa?",
+    opts: ["Pupuk urea", "Minyak mentah", "Gas alam cair (LNG)", "Batu bara"],
+    ans: 2,
+    exp: "PT Badak NGL mengolah gas alam menjadi LNG (Liquefied Natural Gas) siap ekspor. ⚡"
+  },
+  {
+    q: "Berapa waktu tempuh menuju Pulau Beras Basah dari pusat Bontang?",
+    opts: ["5–10 menit", "15–20 menit", "30–45 menit", "1–2 jam"],
+    ans: 2,
+    exp: "Pulau Beras Basah dapat ditempuh sekitar 30–45 menit menggunakan perahu atau speedboat. 🚤"
+  },
+  {
+    q: "Kota Bontang menghadap ke selat apa?",
+    opts: ["Selat Lombok", "Selat Karimata", "Selat Makassar", "Selat Sunda"],
+    ans: 2,
+    exp: "Bontang terletak di pesisir timur Kalimantan Timur dan langsung menghadap Selat Makassar. 🌊"
+  },
+  {
+    q: "Bontang terdiri dari berapa kecamatan?",
+    opts: ["2 kecamatan", "3 kecamatan", "4 kecamatan", "5 kecamatan"],
+    ans: 1,
+    exp: "Bontang terdiri dari 3 kecamatan: Bontang Utara, Bontang Barat, dan Bontang Selatan. 🗺️"
+  },
+];
+
+let triviaIdx    = 0;
+let triviaScore  = 0;
+let triviaAnswered = false;
+const triviaResults = []; // 'correct' | 'wrong' per soal
+
+function triviaInit() {
+  triviaIdx      = 0;
+  triviaScore    = 0;
+  triviaAnswered = false;
+  triviaResults.length = 0;
+  triviaRender();
+}
+
+function triviaRender() {
+  const card = document.getElementById('triviaCard');
+  if (!card) return;
+
+  if (triviaIdx >= TRIVIA_Q.length) {
+    // Tampilkan hasil akhir
+    const pct  = Math.round((triviaScore / TRIVIA_Q.length) * 100);
+    const msgs = [
+      [80, "Luar biasa! Kamu benar-benar ahli Bontang! 🏆"],
+      [60, "Bagus! Pengetahuanmu tentang Bontang cukup baik. 👍"],
+      [40, "Lumayan! Masih ada yang perlu dipelajari. 📚"],
+      [0,  "Yuk, jelajahi website ini lebih dalam! 🌊"],
+    ];
+    const msg = msgs.find(([min]) => pct >= min)?.[1] || msgs[3][1];
+
+    const pips = triviaResults.map((r, i) =>
+      `<div class="trivia-pip ${r}"></div>`
+    ).join('');
+
+    card.innerHTML = `
+      <div class="trivia-label">TRIVIA KUIS BONTANG</div>
+      <div class="trivia-progress">${pips}</div>
+      <div class="trivia-result">
+        <div class="trivia-result-score">${triviaScore}/${TRIVIA_Q.length}</div>
+        <div class="trivia-result-msg">${msg}</div>
+      </div>
+      <div style="margin-top:24px;">
+        <button class="trivia-btn trivia-btn-next" onclick="triviaInit()">🔄 &nbsp;Coba Lagi</button>
+      </div>`;
+    return;
+  }
+
+  const q    = TRIVIA_Q[triviaIdx];
+  triviaAnswered = false;
+
+  const pips = TRIVIA_Q.map((_, i) => {
+    let cls = 'trivia-pip';
+    if (i < triviaIdx) cls += ' ' + (triviaResults[i] || 'done');
+    return `<div class="${cls}"></div>`;
+  }).join('');
+
+  const opts = q.opts.map((o, i) =>
+    `<button class="trivia-opt" onclick="triviaAnswer(this, ${i})">${o}</button>`
+  ).join('');
+
+  card.innerHTML = `
+    <div class="trivia-label">TRIVIA KUIS BONTANG</div>
+    <div class="trivia-progress">${pips}</div>
+    <div class="trivia-q-num">SOAL ${triviaIdx + 1} / ${TRIVIA_Q.length}</div>
+    <div class="trivia-question">${q.q}</div>
+    <div class="trivia-options">${opts}</div>
+    <div class="trivia-feedback" id="triviaFeedback"></div>
+    <div>
+      <button class="trivia-btn trivia-btn-next" id="triviaNext"
+        onclick="triviaNext()" style="display:none;">
+        ${triviaIdx + 1 < TRIVIA_Q.length ? 'Soal Berikutnya →' : 'Lihat Hasil'}
+      </button>
+    </div>`;
+}
+
+function triviaAnswer(btn, idx) {
+  if (triviaAnswered) return;
+  triviaAnswered = true;
+
+  const q   = TRIVIA_Q[triviaIdx];
+  const all = btn.closest('.trivia-options').querySelectorAll('.trivia-opt');
+  all.forEach(b => b.disabled = true);
+
+  const feedback = document.getElementById('triviaFeedback');
+  const nextBtn  = document.getElementById('triviaNext');
+
+  if (idx === q.ans) {
+    btn.classList.add('correct');
+    triviaScore++;
+    triviaResults.push('correct');
+    feedback.innerHTML = `✅ Benar! ${q.exp}`;
+    feedback.style.color = '#4ade80';
+    showToast('Jawaban Benar! 🎉', '✅', 1800);
+  } else {
+    btn.classList.add('wrong');
+    all[q.ans].classList.add('correct');
+    triviaResults.push('wrong');
+    feedback.innerHTML = `❌ Kurang tepat. ${q.exp}`;
+    feedback.style.color = '#f87171';
+    showToast('Sayang, jawaban kurang tepat.', '❌', 1800);
+  }
+
+  if (nextBtn) nextBtn.style.display = 'inline-flex';
+}
+
+function triviaNext() {
+  triviaIdx++;
+  triviaRender();
+}
+
+/* ══════════════════════════════════════
+   🔤 FONT SIZE TOGGLE
+   Ubah ukuran teks global lewat body class
+══════════════════════════════════════ */
+const FS_SIZES = ['small', 'normal', 'large'];
+
+function setFontSize(size) {
+  // Hapus semua class ukuran yang ada
+  document.body.classList.remove('fs-small', 'fs-normal', 'fs-large');
+
+  if (size !== 'normal') {
+    document.body.classList.add('fs-' + size);
+  }
+
+  // Simpan preferensi
+  localStorage.setItem('bontang_fontsize', size);
+
+  const labels = { small: 'Teks Kecil', normal: 'Teks Normal', large: 'Teks Besar' };
+  showToast(labels[size] || 'Ukuran teks diubah', '🔤', 1800);
+}
+
+// Terapkan ukuran tersimpan saat load
+(function loadFontSize() {
+  const saved = localStorage.getItem('bontang_fontsize');
+  if (saved && saved !== 'normal') document.body.classList.add('fs-' + saved);
+})();
+
+/* ══════════════════════════════════════
+   ⌨️ KEYBOARD SHORTCUTS
+   1-5 = navigasi halaman, F = fokus,
+   S = search, ? = tampilkan shortcuts
+══════════════════════════════════════ */
+const KB_MAP = { '1':'home', '2':'tentang', '3':'sejarah', '4':'beras', '5':'peta' };
+const KB_NAMES = { home:'Beranda', tentang:'Tentang', sejarah:'PT Badak NGL', beras:'Beras Basah', peta:'Peta Bontang' };
+
+document.addEventListener('keydown', e => {
+  // Abaikan jika sedang mengetik di input/textarea
+  if (['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)) return;
+
+  const k = e.key;
+
+  // 1-5: navigasi halaman
+  if (KB_MAP[k]) {
+    showPage(KB_MAP[k]);
+    showToast('Pindah ke ' + KB_NAMES[KB_MAP[k]], '📍', 2000);
+    return;
+  }
+
+  // F: toggle focus mode
+  if (k.toLowerCase() === 'f') {
+    toggleFocusMode();
+    return;
+  }
+
+  // S: buka/tutup AI Search
+  if (k.toLowerCase() === 's') {
+    toggleAISearch();
+    return;
+  }
+
+  // ?: buka/tutup keyboard hint
+  if (k === '?' || k === '/') {
+    e.preventDefault();
+    toggleKbHint();
+    return;
+  }
+
+  // Esc: tutup semua panel
+  if (k === 'Escape') {
+    toggleAISearch(false);
+    const kb = document.getElementById('kb-hint');
+    if (kb) kb.classList.remove('visible');
+  }
+});
+
+function toggleKbHint() {
+  const el = document.getElementById('kb-hint');
+  if (el) el.classList.toggle('visible');
+}
+
+/* ══════════════════════════════════════
+   🔄 PAGE TRANSITION
+   Override showPage agar ada fade halus
+   saat berpindah halaman
+══════════════════════════════════════ */
+const _origShowPage = showPage; // simpan referensi asli
+
+// Override dengan versi animated
+window.showPage = function(id) {
+  const pages  = document.querySelectorAll('.section-page.active');
+  const target = document.getElementById('page-' + id);
+  if (!target) return;
+
+  // Jika sudah di halaman yang sama, skip
+  if (target.classList.contains('active')) return;
+
+  // Fade out halaman lama
+  pages.forEach(p => {
+    p.style.animation = 'pageOut 0.2s ease both';
+    setTimeout(() => {
+      p.classList.remove('active');
+      p.style.animation = '';
+    }, 180);
+  });
+
+  // Fade in halaman baru setelah delay singkat
+  setTimeout(() => {
+    target.classList.add('active');
+    target.style.animation = 'pageIn 0.3s ease both';
+    setTimeout(() => target.style.animation = '', 320);
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Re-init canvas sesuai halaman
+    if (id === 'home')    initParticles();
+    if (id === 'sejarah') initRipple();
+    if (id === 'peta')    initDots();
+
+  }, 190);
+};
+
+// Tambahkan CSS animasi page transition ke <head>
+(function addTransitionCSS() {
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes pageOut { from { opacity:1; transform:translateY(0); } to { opacity:0; transform:translateY(-12px); } }
+    @keyframes pageIn  { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+  `;
+  document.head.appendChild(style);
+})();
+
+/* ══════════════════════════════════════
+   🚀 INIT SEMUA FITUR SAAT LOAD
+══════════════════════════════════════ */
+window.addEventListener('load', () => {
+  initParticles();
+  loadReactions();
+  triviaInit();
+  initLoadingScreen(); // ⏳ Loading screen harus diinit terakhir
+});
+
+/* ══════════════════════════════════════
+   ⏳ LOADING SCREEN
+   Splash screen animasi saat pertama buka
+══════════════════════════════════════ */
+function initLoadingScreen() {
+  const screen = document.getElementById('loading-screen');
+  const bar    = document.getElementById('loadingBar');
+  if (!screen) return;
+
+  // Animasi progress bar naik dari 0 → 100%
+  let progress = 0;
+  const interval = setInterval(() => {
+    progress += Math.random() * 18 + 8; // naik acak biar natural
+    if (progress >= 100) {
+      progress = 100;
+      clearInterval(interval);
+      // Setelah bar penuh, sembunyikan loading screen
+      setTimeout(() => screen.classList.add('hidden'), 300);
+    }
+    bar.style.width = Math.min(progress, 100) + '%';
+  }, 120);
+}
+
+/* ══════════════════════════════════════
+   🌙 DARK / LIGHT MODE TOGGLE
+   Switch antara tema gelap & terang
+══════════════════════════════════════ */
+let isLightMode = localStorage.getItem('bontang_theme') === 'light';
+
+function applyTheme() {
+  document.body.classList.toggle('light-mode', isLightMode);
+  const btn = document.getElementById('themeBtn');
+  if (btn) btn.textContent = isLightMode ? '🌙' : '☀️';
+}
+
+function toggleTheme() {
+  isLightMode = !isLightMode;
+  localStorage.setItem('bontang_theme', isLightMode ? 'light' : 'dark');
+  applyTheme();
+  showToast(isLightMode ? 'Mode Terang Aktif ☀️' : 'Mode Gelap Aktif 🌙', isLightMode ? '☀️' : '🌙', 1800);
+}
+
+// Terapkan tema tersimpan saat load
+applyTheme();
+
+/* ══════════════════════════════════════
+   🖼️ LIGHTBOX FOTO
+   Klik foto → zoom fullscreen dengan overlay
+══════════════════════════════════════ */
+function openLightbox(imgEl) {
+  const overlay = document.getElementById('lightbox-overlay');
+  const lbImg   = document.getElementById('lightbox-img');
+  const caption = document.getElementById('lightbox-caption');
+
+  if (!overlay || !imgEl) return;
+
+  lbImg.src = imgEl.src;
+  caption.textContent = imgEl.alt || 'Kota Bontang';
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden'; // cegah scroll saat lightbox buka
+}
+
+function closeLightbox(e) {
+  // Tutup hanya jika klik overlay atau tombol tutup (bukan gambarnya)
+  if (e && e.target === document.getElementById('lightbox-img')) return;
+  const overlay = document.getElementById('lightbox-overlay');
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ESC juga menutup lightbox
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLightbox();
+});
+
+// Tambahkan lightbox trigger ke semua gambar banner sec-banner
+document.querySelectorAll('.sec-banner img').forEach(img => {
+  img.style.cursor = 'none';
+  img.parentElement.classList.add('lightbox-trigger');
+  img.parentElement.style.cursor = 'none';
+  img.parentElement.addEventListener('click', () => openLightbox(img));
+});
+
+/* ══════════════════════════════════════
+   📋 COPY TO CLIPBOARD
+   Salin teks konten kartu ke clipboard
+══════════════════════════════════════ */
+function copyCardText(btn) {
+  const card = btn.closest('.content-card');
+  if (!card) return;
+
+  // Ambil teks bersih dari kartu (tanpa teks tombol SALIN)
+  const title = card.querySelector('.card-title')?.innerText || '';
+  const body  = card.querySelector('.card-body')?.innerText  || '';
+  const text  = `${title}\n\n${body}`;
+
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ TERSALIN';
+    btn.classList.add('copied');
+    showToast('Teks berhasil disalin! 📋', '📋', 1800);
+    setTimeout(() => {
+      btn.textContent = 'SALIN';
+      btn.classList.remove('copied');
+    }, 2000);
+  }).catch(() => {
+    // Fallback untuk browser lama
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = '✓ TERSALIN';
+    btn.classList.add('copied');
+    showToast('Teks berhasil disalin! 📋', '📋', 1800);
+    setTimeout(() => { btn.textContent = 'SALIN'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+/* ══════════════════════════════════════
+   📤 SHARE BUTTON
+   Bagikan halaman ke WA, Twitter, atau
+   salin link ke clipboard
+══════════════════════════════════════ */
+function sharePage(platform, pageTitle) {
+  const url  = 'https://youtu.be/v2wXWxZwU50?si=fjAq8ub1i4e22NS1';
+  const text = `Lihat "${pageTitle}" di Website Touring Kota Bontang — Rafly Adhitya (IX E) 🌊`;
+
+  if (platform === 'wa') {
+    window.open(`https://wa.me/?text=${encodeURIComponent(text + '\n' + url)}`, '_blank');
+  } else if (platform === 'tw') {
+    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank');
+  } else if (platform === 'copy') {
+    navigator.clipboard.writeText(`${text}\n${url}`).then(() => {
+      showToast('Link berhasil disalin! 🔗', '🔗', 2000);
+    }).catch(() => {
+      const ta = document.createElement('textarea');
+      ta.value = `${text}\n${url}`;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Link berhasil disalin! 🔗', '🔗', 2000);
+    });
+  }
+}
+</script>
+
+</body>
+</html>
